@@ -1,0 +1,1011 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc,positioning,decorations.pathreplacing,shapes.geometric}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_}
+
+\hypersetup{
+  pdftitle={Catalan's Constant and Its Cousins Are Transcendental},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\MTM}{MTM}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\Prim}{Prim}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\Pol}{Pol}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\CS}{CS}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\cond}{cond}
+\DeclareMathOperator{\res}{res}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\RePart}{Re}
+\DeclareMathOperator{\ImPart}{Im}
+\DeclareMathOperator{\spanQ}{span}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\mot}{\mathrm{mot}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\unr}{\mathrm{unr}}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calZ}{\mathcal{Z}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\mfm}{\mathfrak{m}}
+\newcommand{\mfu}{\mathfrak{u}}
+
+\title[Catalan's Constant and Its Cousins Are Transcendental]{Catalan's Constant and Its Cousins Are Transcendental}
+\author{Dave Goel}
+\subjclass[2020]{Primary 11J81, 11M32; Secondary 11R70, 14F42, 19F27, 57K32}
+\keywords{Catalan's constant, Dirichlet $L$-values, hyperbolic $3$-manifold volumes, Chern--Simons invariants, Bloch group, cyclotomic multiple zeta values, Grothendieck's period conjecture}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 12, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Building on Grothendieck's period conjecture for rational mixed Tate motives over every number field---established in our companion preprint using recent motivic universality, period orbit bound, and \'etale realization preprints---we deduce three transcendence theorems beyond classical conditional expectations. First, Catalan's constant $G = L(2, \chi_{-4})$ is transcendental, and $\pi$, all prime logarithms, and all non-critical primitive Dirichlet $L$-values are jointly algebraically independent over $\Qbar$, including non-real conjugate pairs. Second, via an explicit motivic Rogers dilogarithm isomorphism from $B(F)_{\QQ}$ to weight-$2$ primitives, every finite-volume hyperbolic $3$-manifold has transcendental volume with an exact rank formula in $B(\Qbar)_{\QQ}^- \otimes \Qbar$, the Bloch--Wigner dilogarithm is injective on $B(\Qbar)_{\QQ}^-$, and $(\vol(M), \CS(M))$ is algebraically independent whenever $\beta^+(M) \neq 0$, settling the rational Ramakrishnan--Neumann--Yang conjecture. Third, Goncharov's period conjecture extends from level $1$ to all cyclotomic levels $N \ge 2$ over $\QQ$ and $\Qbar$, transferring Broadhurst's weight-graded Euler-sum dimensions and Deligne--Glanois bases for $N \in \{2, 3, 4, 6_{\unr}, 8\}$.
+\end{abstract}
+
+\section{Introduction}
+
+Three longstanding transcendence problems stand at the crossroads of number theory, algebraic $K$-theory, and hyperbolic geometry: the arithmetic nature of Catalan's constant $G = \sum_{n=0}^{\infty} (-1)^n / (2n+1)^2 = L(2, \chi_{-4})$ \cite{Cat65} and higher non-critical Dirichlet $L$-values $L(k, \chi)$; the transcendence and algebraic independence of hyperbolic $3$-manifold volumes and Chern--Simons invariants \cite{Ram89,NY95,NY99}; and Goncharov's period conjecture for cyclotomic multiple zeta values together with Broadhurst's weight-graded Euler-sum dimension conjecture and the numerical independence of the Deligne--Glanois bases \cite{Bro96a,Gon01,Gon05,Del10,Gla16}.
+
+For Catalan's constant, classical Diophantine methods showed that infinitely many of the even-index values $L(2k, \chi_{-4})$ ($k \ge 1$, of which $G = L(2, \chi_{-4})$ is the $k = 1$ term) are irrational and established linear-independence lower bounds \cite{RZ03}; a September 2026 preprint \cite{OAI-Cat} announced the irrationality of $G$, while a December 2026 preprint \cite{OAI-OZ} treated unramified $\MTM_{\QQ}(\ZZ)$, establishing odd zeta value algebraic independence over $\Qbar$ and the numerical level-$1$ Hoffman basis over both $\QQ$ and $\Qbar$, and a companion December 2026 preprint \cite{OAI-Sch} deduced separate weight-$1$ logarithm independence from its claimed proof of Schanuel's conjecture \cite{Lan66}. Transcendence of $G$ and joint algebraic independence over $\Qbar$ of non-critical primitive Dirichlet $L$-values across weights remained open. For hyperbolic $3$-manifolds, no finite volume was known to be transcendental, injectivity of the Bloch--Wigner dilogarithm $D_2 : B(\Qbar)_{\QQ}^- \to \RR$ and of the rationalized Bloch regulator $\rho : B(\Qbar)_{\QQ} \to \CC/\QQ$ (the rational form of Ramakrishnan's conjecture \cite{Ram89}, formulated for hyperbolic $3$-manifolds in \cite{NY95,NY99}) was open, and Neumann--Yang \cite{NY95,NY99} deduced from Ramakrishnan's conjecture that $\CS(M)/\pi^2$ should be irrational whenever $k(M) \cap \overline{k(M)} \subset \RR$ (as for the Weeks manifold \cite[Example~9.3]{NY99}), which we sharpen here into the exact criterion $\beta^+(M) \neq 0$. For multiple zeta values, Brown \cite{Bro12} established motivic spanning at level $N = 1$ (with numerical level-$1$ periods over both $\QQ$ and $\Qbar$ established in \cite{OAI-OZ}), while Deligne \cite{Del10} and Glanois \cite{Gla16} constructed explicit motivic bases for levels $N \in \{2, 3, 4, 6_{\unr}, 8\}$; yet transferring those motivic bases at higher cyclotomic levels $N \ge 2$ to numerical linear independence over $\QQ$ and $\Qbar$ required injectivity of the period homomorphism on cyclotomic mixed Tate categories over both $\QQ$ and $\Qbar$.
+
+In our companion preprint \cite{Goe26a}---building on the preprints on motivic universality \cite{KRS26a,KRS26b,CMRR,Gon19}, the period orbit bound \cite{OAI-Mon}, and $p$-adic \'etale realization \cite{OAI-OZ}---we proved Grothendieck's period conjecture for $\MTM_{\QQ}(F)$ over every number field $F \subset \CC$ and over $\Qbar$, together with joint algebraic independence over $\Qbar(\pi)$ of independent $\Ext^1$ extension periods across all Tate indices $k \ge 1$ \cite[Theorem 1.1 and Corollary 1.3]{Goe26a}. While qualitative transcendence of odd zeta values, non-critical $L$-values, and level-$N$ CMZVs was classically expected conditionally on Grothendieck's period conjecture, here we deduce all three programs directly from \cite[Theorem 1.1 and Corollary 1.3]{Goe26a} (inheriting inputs \textbf{M1}, \textbf{P1}, \textbf{R1} in Table~\ref{tab:inputs} with no further unrefereed preprint input), supplying full $\Qbar$-coefficients, the exact common-space rank formula \eqref{eq:exact-rank}, the explicit $\beta^+(M) \neq 0$ Chern--Simons criterion and worked triad $(M_{\mathrm{Wh}}, M_{4_1}, W)$, and numerical Deligne--Glanois bases at higher cyclotomic levels $N \in \{2, 3, 4, 6_{\unr}, 8\}$ (Figure~\ref{fig:landscape}, Table~\ref{tab:comparison}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2pt}
+]
+\definecolor{domSlateFill}{HTML}{F1F4F8}
+\definecolor{domSlateEdge}{HTML}{3B4D61}
+\definecolor{openGreyFill}{HTML}{F2F3F5}
+\definecolor{openGreyEdge}{HTML}{6E7781}
+\definecolor{newGreenFill}{HTML}{4FA66E}
+\definecolor{newGreenHatch}{HTML}{1D5C36}
+\definecolor{newGreenEdge}{HTML}{144728}
+
+\def\xDomA{0.00}  \def\xDomB{2.92}
+\def\xBefA{3.10}  \def\xBefB{8.60}
+\def\xAftA{9.18}  \def\xAftB{15.40}
+
+\def\rAt{-0.08} \def\rAb{-1.98}
+\def\rBt{-2.22} \def\rBb{-4.12}
+\def\rCt{-4.36} \def\rCb{-6.26}
+
+\node[anchor=south, font=\scriptsize\bfseries, text=domSlateEdge] at ({0.5*(\xDomA+\xDomB)}, 0.04) {Domain};
+\node[anchor=south, font=\scriptsize\bfseries, text=openGreyEdge!90!black] at ({0.5*(\xBefA+\xBefB)}, 0.04) {BEFORE \;{\fontsize{5.8}{6.6}\selectfont\normalfont(Prior State of Knowledge)}};
+\node[anchor=south, font=\scriptsize\bfseries, text=newGreenEdge] at ({0.5*(\xAftA+\xAftB)}, 0.04) {AFTER \;{\fontsize{5.8}{6.6}\selectfont\normalfont(This Paper, via [Goe26a])}};
+
+\fill[domSlateFill, rounded corners=2.5pt] (\xDomA, \rAb) rectangle (\xDomB, \rAt);
+\draw[domSlateEdge, line width=0.8pt, rounded corners=2.5pt] (\xDomA, \rAb) rectangle (\xDomB, \rAt);
+\node[align=center, text width=2.72cm, font=\fontsize{6.4}{7.5}\selectfont\bfseries, text=domSlateEdge] at ({0.5*(\xDomA+\xDomB)}, {0.5*(\rAt+\rAb)}) {%
+  Catalan's Constant $G$\\[1pt]
+  \& Non-Critical\\
+  Dirichlet $L(k,\chi)$\\[2pt]
+  {\fontsize{5.2}{6.0}\selectfont\normalfont\color{black!65}($\chi(-1)=(-1)^{k-1}$)}%
+};
+
+\fill[openGreyFill, rounded corners=2.5pt] (\xBefA, \rAb) rectangle (\xBefB, \rAt);
+\draw[openGreyEdge, dashed, line width=0.8pt, rounded corners=2.5pt] (\xBefA, \rAb) rectangle (\xBefB, \rAt);
+\node[align=left, text width=5.15cm, font=\fontsize{5.7}{6.9}\selectfont, text=black!85] at ({0.5*(\xBefA+\xBefB)}, {0.5*(\rAt+\rAb)}) {%
+  \textbf{? Open:} Transcendence of $G = L(2,\chi_{-4})$ and algebraic independence of non-critical $L(k,\chi)$ ($k \ge 2$).\\[2.5pt]
+  {\fontsize{5.0}{5.9}\selectfont\color{black!65}Prior: inf.\ many $L(2k,\chi_{-4})$ irrat.\ [RZ03]; $G$ irrat.\ (announced) [OAI-Cat]; wt-$1$ via claimed Schanuel [OAI-Sch]; odd $\zeta$ over $\overline{\mathbb{Q}}$ [OAI-OZ].}%
+};
+
+\fill[newGreenFill, rounded corners=2.5pt] (\xAftA, \rAb) rectangle (\xAftB, \rAt);
+\fill[pattern=north east lines, pattern color=newGreenHatch, rounded corners=2.5pt] (\xAftA, \rAb) rectangle (\xAftB, \rAt);
+\draw[newGreenEdge, line width=0.95pt, rounded corners=2.5pt] (\xAftA, \rAb) rectangle (\xAftB, \rAt);
+\node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.8pt, inner xsep=3.5pt, inner ysep=2.6pt, align=left, text width=5.72cm, font=\fontsize{5.7}{6.9}\selectfont, text=newGreenEdge!85!black] at ({0.5*(\xAftA+\xAftB)}, {0.5*(\rAt+\rAb)}) {%
+  \textbf{NEW (Thm.\ 1.1):} $G$ is \textbf{transcendental}; $\{\pi\} \cup \{\log p\} \cup \{L(k,\chi) : \chi \text{ primitive},\, (k,\chi)\neq(1,\mathbf{1}),\, \chi(-1)=(-1)^{k-1}\}$ is \textbf{algebraically independent} over $\overline{\mathbb{Q}}$ (incl.\ conjugate pairs).%
+};
+\draw[-{Stealth[length=2.4mm,width=1.8mm]}, shorten >=3pt, shorten <=3pt, line width=1.25pt, newGreenEdge] (\xBefB, {0.5*(\rAt+\rAb)}) -- (\xAftA, {0.5*(\rAt+\rAb)});
+
+\fill[domSlateFill, rounded corners=2.5pt] (\xDomA, \rBb) rectangle (\xDomB, \rBt);
+\draw[domSlateEdge, line width=0.8pt, rounded corners=2.5pt] (\xDomA, \rBb) rectangle (\xDomB, \rBt);
+\node[align=center, text width=2.72cm, font=\fontsize{6.4}{7.5}\selectfont\bfseries, text=domSlateEdge] at ({0.5*(\xDomA+\xDomB)}, {0.5*(\rBt+\rBb)}) {%
+  Hyperbolic\\
+  $3$-Manifold Volumes\\
+  \& $\mathrm{CS}(M)$\\[2pt]
+  {\fontsize{5.2}{6.0}\selectfont\normalfont\color{black!65}(Bloch group $B(\overline{\mathbb{Q}})_{\mathbb{Q}}$)}%
+};
+
+\fill[openGreyFill, rounded corners=2.5pt] (\xBefA, \rBb) rectangle (\xBefB, \rBt);
+\draw[openGreyEdge, dashed, line width=0.8pt, rounded corners=2.5pt] (\xBefA, \rBb) rectangle (\xBefB, \rBt);
+\node[align=left, text width=5.15cm, font=\fontsize{5.7}{6.9}\selectfont, text=black!85] at ({0.5*(\xBefA+\xBefB)}, {0.5*(\rBt+\rBb)}) {%
+  \textbf{? Open:} Transcendence of any $\operatorname{vol}(M)$; injectivity of Bloch--Wigner $D_2 : B(\overline{\mathbb{Q}})_{\mathbb{Q}}^- \to \mathbb{R}$; irrationality of $\mathrm{CS}(M)/\pi^2$.\\[2.5pt]
+  {\fontsize{5.1}{6.1}\selectfont\color{black!65}Prior: Ramakrishnan--Neumann--Yang (RNY) conjecture [Ram89, NY95, NY99] open even for Weeks manifold.}%
+};
+
+\fill[newGreenFill, rounded corners=2.5pt] (\xAftA, \rBb) rectangle (\xAftB, \rBt);
+\fill[pattern=north east lines, pattern color=newGreenHatch, rounded corners=2.5pt] (\xAftA, \rBb) rectangle (\xAftB, \rBt);
+\draw[newGreenEdge, line width=0.95pt, rounded corners=2.5pt] (\xAftA, \rBb) rectangle (\xAftB, \rBt);
+\node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.8pt, inner xsep=3.5pt, inner ysep=2.6pt, align=left, text width=5.76cm, font=\fontsize{5.55}{6.75}\selectfont, text=newGreenEdge!85!black] at ({0.5*(\xAftA+\xAftB)}, {0.5*(\rBt+\rBb)}) {%
+  \raggedright\textbf{NEW (Thm.\ 1.2):} Every $\operatorname{vol}(M)$ is \textbf{transcendental}; $D_2$ on $B(\overline{\mathbb{Q}})_{\mathbb{Q}}^-$ and $\rho$ on $B(\overline{\mathbb{Q}})_{\mathbb{Q}}$ are \textbf{injective}; exact rank in $B(\overline{\mathbb{Q}})_{\mathbb{Q}}^- \otimes \overline{\mathbb{Q}}$; $(\operatorname{vol}(M), \mathrm{CS}(M))$ \textbf{alg.\ indep.} over $\mathcal{F}_{\mathrm{wt}\neq 2}$ whenever $\beta^+(M) \neq 0$ (e.g.\ Weeks).%
+};
+\draw[-{Stealth[length=2.4mm,width=1.8mm]}, shorten >=3pt, shorten <=3pt, line width=1.25pt, newGreenEdge] (\xBefB, {0.5*(\rBt+\rBb)}) -- (\xAftA, {0.5*(\rBt+\rBb)});
+
+\fill[domSlateFill, rounded corners=2.5pt] (\xDomA, \rCb) rectangle (\xDomB, \rCt);
+\draw[domSlateEdge, line width=0.8pt, rounded corners=2.5pt] (\xDomA, \rCb) rectangle (\xDomB, \rCt);
+\node[align=center, text width=2.72cm, font=\fontsize{6.4}{7.5}\selectfont\bfseries, text=domSlateEdge] at ({0.5*(\xDomA+\xDomB)}, {0.5*(\rCt+\rCb)}) {%
+  Cyclotomic MZVs\\
+  $\mathcal{Z}_N$\\
+  (All Levels $N \ge 1$)\\[2pt]
+  {\fontsize{5.0}{5.8}\selectfont\normalfont\color{black!65}(bases: $N \in \{2,3,4,6_{\mathrm{unr}},8\}$)}%
+};
+
+\fill[openGreyFill, rounded corners=2.5pt] (\xBefA, \rCb) rectangle (\xBefB, \rCt);
+\draw[openGreyEdge, dashed, line width=0.8pt, rounded corners=2.5pt] (\xBefA, \rCb) rectangle (\xBefB, \rCt);
+\node[align=left, text width=5.15cm, font=\fontsize{5.7}{6.9}\selectfont, text=black!85] at ({0.5*(\xBefA+\xBefB)}, {0.5*(\rCt+\rCb)}) {%
+  \textbf{? Open:} Goncharov's period conjecture $\mathcal{H}_N \xrightarrow{\sim} \mathcal{Z}_N$ at higher levels $N \ge 2$ (over $\mathbb{Q}$ and $\overline{\mathbb{Q}}$); numerical dimensions $F_{w+1}, 2^w, 3^w$.\\[2.5pt]
+  {\fontsize{5.1}{6.1}\selectfont\color{black!65}Prior: motivic bases \& descents [Bro12, Del10, Gla16]; level $N=1$ over $\mathbb{Q}$ and $\overline{\mathbb{Q}}$ [OAI-OZ].}%
+};
+
+\fill[newGreenFill, rounded corners=2.5pt] (\xAftA, \rCb) rectangle (\xAftB, \rCt);
+\fill[pattern=north east lines, pattern color=newGreenHatch, rounded corners=2.5pt] (\xAftA, \rCb) rectangle (\xAftB, \rCt);
+\draw[newGreenEdge, line width=0.95pt, rounded corners=2.5pt] (\xAftA, \rCb) rectangle (\xAftB, \rCt);
+\node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.8pt, inner xsep=3.5pt, inner ysep=2.6pt, align=left, text width=5.72cm, font=\fontsize{5.7}{6.9}\selectfont, text=newGreenEdge!85!black] at ({0.5*(\xAftA+\xAftB)}, {0.5*(\rCt+\rCb)}) {%
+  \textbf{NEW (Thm.\ 1.3):} $\operatorname{per} : E \otimes_{\mathbb{Q}} \mathcal{H}_N \xrightarrow{\sim} E \cdot \mathcal{Z}_N$ for \textbf{all $N \ge 1$} ($E \in \{\mathbb{Q}, \overline{\mathbb{Q}}\}$); exact numerical bases \& dimensions ($F_{w+1}, 2^w, 3^w$) + Glanois descent transfer.%
+};
+\draw[-{Stealth[length=2.4mm,width=1.8mm]}, shorten >=3pt, shorten <=3pt, line width=1.25pt, newGreenEdge] (\xBefB, {0.5*(\rCt+\rCb)}) -- (\xAftA, {0.5*(\rCt+\rCb)});
+
+\draw[black!35, thin] (0.00, -6.46) -- (15.40, -6.46);
+
+\node[align=center, font=\fontsize{5.0}{5.8}\selectfont, text=black!80] at (7.70, -6.72) {All three domains flow from \textbf{[Goe26a, Theorem 1.1 \& Corollary 1.3]} via primitive independence (Lemma 2.1) and Tannakian pullback.};
+
+\coordinate (L1) at (3.65, -7.12);
+\fill[newGreenFill] ($(L1)+(0,-0.11)$) rectangle ($(L1)+(0.38,0.11)$);
+\fill[pattern=north east lines, pattern color=newGreenHatch] ($(L1)+(0,-0.11)$) rectangle ($(L1)+(0.38,0.11)$);
+\draw[newGreenEdge, line width=0.85pt] ($(L1)+(0,-0.11)$) rectangle ($(L1)+(0.38,0.11)$);
+\node[anchor=west, font=\fontsize{5.8}{6.6}\selectfont] (L1t) at ($(L1)+(0.45,0)$) {\textbf{NEW in this paper (Theorems 1.1--1.3)}};
+
+\coordinate (L2) at ($(L1t.east)+(0.65,0)$);
+\fill[openGreyFill] ($(L2)+(0,-0.11)$) rectangle ($(L2)+(0.38,0.11)$);
+\draw[openGreyEdge, dashed, line width=0.75pt] ($(L2)+(0,-0.11)$) rectangle ($(L2)+(0.38,0.11)$);
+\node[anchor=west, font=\fontsize{5.8}{6.6}\selectfont] (L2t) at ($(L2)+(0.45,0)$) {Open (\textbf{?}) before this paper};
+
+\end{tikzpicture}
+
+\caption{Before and after across the three transcendence domains treated in this paper. Top row: Catalan's constant $G = L(2, \chi_{-4})$ (where preprint \cite{OAI-Cat} announced irrationality only) is transcendental and jointly algebraically independent of $\pi$, all prime logarithms, and all non-critical primitive Dirichlet $L$-values (Theorem~\ref{thm:dirichlet}). Middle row: every finite-volume hyperbolic $3$-manifold has transcendental volume, the Bloch--Wigner dilogarithm $D_2$ is injective on $B(\Qbar)_{\QQ}^-$, and $(\vol(M), \CS(M))$ is algebraically independent whenever $\beta^+(M) \neq 0$ (Theorem~\ref{thm:hyperbolic}). Bottom row: Goncharov's period conjecture holds for cyclotomic multiple zeta values of every level $N \ge 1$ over both $\QQ$ and $\Qbar$, transferring Broadhurst's weight-graded Euler-sum dimensions and exact Deligne--Glanois bases for $N \in \{2, 3, 4, 6_{\unr}, 8\}$ (Theorem~\ref{thm:cmzv}).}
+\label{fig:landscape}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+\textbf{Problem} & \textbf{Best result before this paper} & \textbf{New result (this paper)} \\
+\midrule
+Catalan's constant $G$ \& Dirichlet $L(k,\chi)$ & Infinitely many even-index $L(2k,\chi_{-4})$ irrational \cite{RZ03}; irrationality of $G$ announced in \cite{OAI-Cat}; odd $\zeta(2k+1)$ over $\Qbar$ established in \cite{OAI-OZ}; weight-$1$ slice via claimed Schanuel \cite{OAI-Sch}; transcendence of $G$ and all $k \ge 2$ $\Qbar$-independence open & $G$ is \textbf{transcendental}; full joint algebraic independence over $\Qbar$ of $\{\pi\} \cup \{\log p\} \cup \{L(k,\chi) : \chi \text{ primitive},\ (k,\chi) \neq (1,\one),\ \chi(-1)=(-1)^{k-1}\}$, including conjugate pairs (Theorem~\ref{thm:dirichlet}) \\
+\addlinespace[4pt]
+Hyperbolic $3$-manifold volumes \& $\CS(M)$ & Bloch invariant $\beta(M)$ encodes $i\vol(M)-\CS(M)$ \cite{NY99}; transcendence of any $\vol(M)$, injectivity of $D_2$ and $\rho$ \cite{Ram89}, and irrationality of $\CS(M)/\pi^2$ when $k(M) \cap \overline{k(M)} \subset \RR$ \cite{NY95,NY99} open & Every $\vol(M)$ is \textbf{transcendental}; $D_2 : B(\Qbar)_{\QQ}^- \hookrightarrow \RR$ and $\rho : B(\Qbar)_{\QQ} \hookrightarrow \CC/\QQ$ are \textbf{injective}; exact rank in $B(\Qbar)_{\QQ}^- \otimes \Qbar$; $(\vol(M), \CS(M))$ alg.\ indep.\ whenever $\beta^+(M) \neq 0$ (Theorem~\ref{thm:hyperbolic}) \\
+\addlinespace[4pt]
+Cyclotomic MZVs $\calZ_N$ ($N \ge 1$) & Motivic bases for $N=1$ \cite{Bro12} and $N \in \{2,3,4,6_{\unr},8\}$ \cite{Del10,Gla16}; level $N=1$ over $\QQ$ and $\Qbar$ established in \cite{OAI-OZ}; Goncharov's conjecture for $N \ge 2$ and numerical Deligne--Glanois bases open & $\per : E \otimes_{\QQ} \calH_N \xrightarrow{\sim} E \cdot \calZ_N$ for \textbf{all $N \ge 1$} and $E \in \{\QQ,\Qbar\}$ (extending $N=1$ of \cite{OAI-OZ} to all higher cyclotomic levels $N \ge 2$); weight-graded Broadhurst ($N=2$) \& Deligne--Glanois bases + Glanois descents (Theorem~\ref{thm:cmzv}) \\
+\bottomrule
+\end{tabular}
+\vspace{0.35\baselineskip}
+\caption{Summary of results compared with prior work.}
+\label{tab:comparison}
+\end{table}
+
+Our first main theorem establishes transcendence of Catalan's constant and complete joint algebraic independence across all weights for non-critical primitive Dirichlet $L$-values and prime logarithms.
+
+\begin{theorem}[Catalan's Constant and Non-Critical Primitive Dirichlet $L$-Values]\label{thm:dirichlet}
+Building on Grothendieck's period conjecture for rational mixed Tate motives over number fields \cite[Theorem 1.1 and Corollary 1.3]{Goe26a} (inputs \textbf{M1}, \textbf{P1}, and \textbf{R1} in Table~\ref{tab:inputs}), the set of complex numbers
+\[
+\begin{aligned}
+  \calS_{\mathrm{Dir}} \;:=\; \{\pi\} &\;\cup\; \{\log p : p \text{ prime}\}
+  \;\cup\; \bigl\{ L(1, \chi) : \chi \neq \one \text{ primitive},\ \chi(-1) = +1 \bigr\} \\
+  &\;\cup\; \bigl\{ L(k, \chi) : \chi \text{ primitive},\ k \ge 2,\ \chi(-1) = (-1)^{k-1} \bigr\}
+\end{aligned}
+\]
+is algebraically independent over $\Qbar$. In particular:
+\begin{enumerate}
+\item \emph{(Catalan's constant.)} $G = L(2, \chi_{-4}) = \sum_{n=0}^{\infty} \frac{(-1)^n}{(2n+1)^2}$ is transcendental, and algebraically independent over $\Qbar$ of $\pi$, all prime logarithms $\log p$, all odd zeta values $\zeta(3), \zeta(5), \dots$, and all other non-critical primitive Dirichlet $L$-values $L(k, \chi)$.
+\item \emph{(Non-real conjugate pairs.)} For every non-real primitive Dirichlet character $\chi$ and every integer $k \ge 1$ with $\chi(-1) = (-1)^{k-1}$, the conjugate values $L(k, \chi)$ and $L(k, \overline{\chi}) = \overline{L(k, \chi)}$ are algebraically independent over $\Qbar(\pi)$ (and hence $\RePart L(k, \chi)$ and $\ImPart L(k, \chi)$ are algebraically independent over $\Qbar(\pi)$).
+\end{enumerate}
+\end{theorem}
+
+Next, for any field $F \subset \CC$, let $B(F)$ be its Bloch group \cite[Def.~2.1]{NY99}, set $B(F)_{\QQ} := B(F) \otimes_{\ZZ} \QQ$, and decompose $B(\Qbar)_{\QQ} = B(\Qbar)_{\QQ}^+ \oplus B(\Qbar)_{\QQ}^-$ into eigenspaces for complex conjugation $c([z]) = [\bar z]$. Every oriented finite-volume hyperbolic $3$-manifold $M = \HH^3 / \Gamma$ (cusped or closed) has an invariant trace field $k(M) = \QQ(\{\tr(\gamma)^2 : \gamma \in \Gamma\}) \subset \CC$ and a Neumann--Yang Bloch invariant $\beta(M) \in B(k(M))_{\QQ}$ \cite{NY99} whose Bloch regulator $\rho(\beta(M)) \in \CC/\QQ$ encodes both volume and Chern--Simons invariant via $2\pi^2 \rho(\beta(M)) \equiv i\vol(M) - \CS(M) \pmod{\pi^2 \QQ}$. Writing $\beta^{\pm}(M) := \frac{1}{2}(\beta(M) \pm c(\beta(M)))$ and denoting by $D_2$ the Bloch--Wigner dilogarithm, we prove:
+
+\begin{theorem}[Hyperbolic $3$-Manifold Volumes and Chern--Simons Invariants]\label{thm:hyperbolic}
+Building on \cite[Theorem 1.1 and Corollary 1.3]{Goe26a} (inputs \textbf{M1}, \textbf{P1}, and \textbf{R1} in Table~\ref{tab:inputs}), let
+\[
+  \calF_{\mathrm{wt}\neq 2} \;:=\; \Qbar\Bigl(\pi,\; \log \Qbar^\times,\; \bigl\{L(k,\chi) : \chi \text{ primitive},\ k \ge 3,\ \chi(-1) = (-1)^{k-1}\bigr\}\Bigr)
+\]
+be the field generated over $\Qbar(\pi)$ by all logarithms of algebraic numbers and all weight-$\ge 3$ non-critical primitive Dirichlet $L$-values, and let $\Psi : B(\Qbar)_{\QQ} \xrightarrow{\sim} V_2(\Qbar)$ be the canonical motivic Rogers isomorphism of Lemma~\ref{lem:rogers}, with complex-conjugation eigenspaces $V_2(\Qbar)^{\pm} := \{v \in V_2(\Qbar) : c(v) = \pm v\} = \Psi(B(\Qbar)_{\QQ}^{\pm})$. Then:
+\begin{enumerate}
+\item \emph{(Exact rank criterion in $B(\Qbar)_{\QQ}^- \otimes_{\QQ} \Qbar$.)} For any finite set of oriented finite-volume hyperbolic $3$-manifolds $M_1, \dots, M_s$ (cusped or closed) and any finite set of primitive odd Dirichlet characters $\chi_1, \dots, \chi_t$ of conductors $N_1, \dots, N_t$,
+\begin{equation}\label{eq:exact-rank}
+\begin{aligned}
+  &\trdeg_{\calF_{\mathrm{wt}\neq 2}} \calF_{\mathrm{wt}\neq 2}\bigl(\vol(M_1), \dots, \vol(M_s),\, L(2, \chi_1), \dots, L(2, \chi_t)\bigr) \\
+  &\qquad\;=\; \dim_{\Qbar} \spanQ_{\Qbar}\,\Bigl\{\Psi(\beta^-(M_1)), \dots, \Psi(\beta^-(M_s)),\, v_{2, \chi_1}, \dots, v_{2, \chi_t}\Bigr\}
+\end{aligned}
+\end{equation}
+inside $V_2(\Qbar)^- \otimes_{\QQ} \Qbar \cong B(\Qbar)_{\QQ}^- \otimes_{\QQ} \Qbar$, where $v_{2, \chi}$ is the weight-$2$ cyclotomic eigenspace class of Lemma~\ref{lem:galois-nonvanishing}.
+\item \emph{(Transcendence of every volume and injectivity of $D_2$.)} For every finite-volume hyperbolic $3$-manifold $M$ (orientable or nonorientable, passing to the oriented double cover in the latter case), $\vol(M)$ is transcendental over $\calF_{\mathrm{wt}\neq 2}$ (in particular, over $\Qbar(\pi, \log\Qbar^\times)$). The Bloch--Wigner dilogarithm $D_2 : B(\Qbar)_{\QQ}^- \hookrightarrow \RR$ is injective, and any $\QQ$-linearly independent finite set of hyperbolic $3$-manifold volumes $\{\vol(M_1), \dots, \vol(M_s)\}$ is algebraically independent over $\calF_{\mathrm{wt}\neq 2}$.
+\item \emph{(Chern--Simons transcendence and Ramakrishnan--Neumann--Yang conjecture.)} The rationalized Bloch regulator $\rho : B(\Qbar)_{\QQ} \hookrightarrow \CC/\QQ$ is injective (settling the rational version of Ramakrishnan's conjecture \cite{Ram89}). For any oriented finite-volume hyperbolic $3$-manifold $M$, $\CS(M) \in \pi^2 \QQ$ if and only if $\beta^+(M) = 0$ in $B(\Qbar)_{\QQ}^+$. Whenever $\beta^+(M) \neq 0$---and in particular whenever $k(M) \cap \overline{k(M)} \subset \RR$ (for instance, whenever $[k(M):\QQ]$ is odd, as for the Weeks manifold)---the pair $\bigl(\vol(M), \CS(M)\bigr)$ is algebraically independent over $\calF_{\mathrm{wt}\neq 2}$; in particular, $\CS(M)/\pi^2$ is transcendental over $\Qbar(\pi, \vol(M), \log\Qbar^\times)$.
+\end{enumerate}
+\end{theorem}
+
+Third, for every integer $N \ge 1$, the cyclotomic multiple zeta values (CMZVs) of level $N$ are the convergent nested sums \cite{Del10,Gla16}
+\begin{equation}\label{eq:cmzv-def}
+  \zeta\!\binom{x_1, \dots, x_p}{\epsilon_1, \dots, \epsilon_p} \;:=\; \sum_{0 < n_1 < n_2 < \cdots < n_p} \frac{\epsilon_1^{n_1} \cdots \epsilon_p^{n_p}}{n_1^{x_1} \cdots n_p^{x_p}} \;\in\; \CC
+  \qquad \bigl(x_i \ge 1,\ \epsilon_i \in \mu_N,\ (x_p, \epsilon_p) \neq (1, 1)\bigr),
+\end{equation}
+of weight $w = x_1 + \cdots + x_p$ and depth $p$. Let $\calZ_N = \sum_{w \ge 0} \calZ_{N, w} \subset \CC$ be the $\QQ$-algebra spanned by all level-$N$ CMZVs, let $\calH_N = \bigoplus_{w \ge 0} \calH_{N, w}$ be the corresponding weight-graded $\QQ$-algebra of motivic CMZVs inside $\calO(\Isom^\otimes(\omega_B, \omega)|_{\MT'_N})$ for $\MT'_N \subseteq \MT(\calO_N[1/N])$, where $\calO_N := \calO_{\QQ(\zeta_N)}$ \cite{DG05,Del10,Gla16}, and write $N = 6_{\unr}$ for the unramified category $\MT(\calO_6)$ with motivic and numerical subalgebras $\calH_{6_{\unr}} \subset \calH_6$ and $\calZ_{6_{\unr}} \subset \calZ_6$.
+
+\begin{theorem}[Goncharov's Period Conjecture and Exact Deligne--Glanois Bases]\label{thm:cmzv}
+Building on \cite[Theorem 1.1]{Goe26a} (inputs \textbf{M1}, \textbf{P1}, and \textbf{R1} in Table~\ref{tab:inputs}), let $E \in \{\QQ, \Qbar\}$.
+\begin{enumerate}
+\item \emph{(Goncharov's period conjecture for every $N \ge 1$.)} For every integer $N \ge 1$, the period homomorphism
+\[
+  \per : E \otimes_{\QQ} \calH_N \;\xrightarrow{\ \sim\ }\; E \cdot \calZ_N \;\subset\; \CC
+\]
+is an isomorphism of $E$-algebras (and likewise $\per : E \otimes_{\QQ} \calH_{6_{\unr}} \xrightarrow{\sim} E \cdot \calZ_{6_{\unr}}$), extending the level-$1$ result over $\QQ$ and $\Qbar$ of \cite{OAI-OZ} (whose $p$-adic \'etale compatibility enters via input \textbf{R1} of \cite{Goe26a}) to all higher cyclotomic levels $N \ge 2$. In particular, $E \cdot \calZ_N = \bigoplus_{w \ge 0} (E \cdot \calZ_{N, w})$ is graded by weight (no nontrivial $E$-linear relations exist across distinct weights), and $\dim_{\QQ} \calZ_{N, w} = \dim_{\Qbar}(\Qbar \cdot \calZ_{N, w}) = \dim_{\QQ} \calH_{N, w}$ for every $w \ge 0$.
+\item \emph{(Broadhurst's weight-graded Euler-sum conjecture and Deligne--Glanois bases for $N \in \{2, 3, 4, 6_{\unr}, 8\}$.)} In each of the five Deligne levels, the numerical image of the Deligne--Glanois family $B^N$ \cite{Del10,Gla16} is an $E$-basis of $E \cdot \calZ_N$ (and its weight-$w$ subset $B^N_w$ is an $E$-basis of $E \cdot \calZ_{N, w}$), with exact dimension $d_w^N := \dim_E(E \cdot \calZ_{N, w})$ given by Table~\ref{tab:deligne-bases}.
+\item \emph{(Numerical transfer of motivic Galois descents.)} For every motivic Galois descent inclusion $\calH' \hookrightarrow \calH_N$ established in \cite[\S1.2, Figs.~2--4 \& Cor.~1.2]{Gla16} (including $\calH_1 \hookrightarrow \calH_2$ and $\calH(\MT(\ZZ[1/3])) \hookrightarrow \calH_3$), every $\QQ$-basis of $\calH'$ transfers under $\per$ to an exact $E$-basis of $E \cdot \per(\calH') \subset E \cdot \calZ_N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+\textbf{Level \& Category} & \textbf{Explicit Numerical $E$-Basis $B^N$ ($p, s \ge 0$)} & \textbf{Dimension $d_w^N$} & \textbf{Hilbert Series} \\
+\midrule
+\addlinespace[4pt]
+$N = 2$, $\MT(\ZZ[1/2])$ (Euler sums) & $\zeta\!\binom{2y_1+1, \dots, 2y_p+1}{1, \dots, 1, -1} (2\pi i)^{2s}$, $y_i \ge 0$ & $F_{w+1}$ ($F_1=F_2=1$) & $\dfrac{1}{1 - t - t^2}$ \\[10pt]
+\addlinespace[4pt]
+$N = 3$, $\MT(\calO_3[1/3])$ & $\zeta\!\binom{x_1, \dots, x_p}{1, \dots, 1, \zeta_3} (2\pi i)^s$, $x_i \ge 1$ & $2^w$ & $\dfrac{1}{1 - 2t}$ \\[10pt]
+\addlinespace[4pt]
+$N = 4$, $\MT(\calO_4[1/2])$ & $\zeta\!\binom{x_1, \dots, x_p}{1, \dots, 1, i} (2\pi i)^s$, $x_i \ge 1$ & $2^w$ & $\dfrac{1}{1 - 2t}$ \\[10pt]
+\addlinespace[4pt]
+$N = 6_{\unr}$, $\MT(\calO_6)$ & $\zeta\!\binom{x_1, \dots, x_p}{1, \dots, 1, \zeta_6} (2\pi i)^s$, $x_i \ge 2$ & $F_{w+1}$ & $\dfrac{1}{1 - t - t^2}$ \\[10pt]
+\addlinespace[4pt]
+$N = 8$, $\MT(\calO_8[1/2])$ & $\zeta\!\binom{x_1, \dots, x_p}{\epsilon_1, \dots, \epsilon_{p-1}, \epsilon_p \zeta_8} (2\pi i)^s$, $x_i \ge 1, \epsilon_i \in \{\pm 1\}$ & $3^w$ & $\dfrac{1}{1 - 3t}$ \\[4pt]
+\bottomrule
+\end{tabular}
+\vspace{0.35\baselineskip}
+\caption{Exact numerical $E$-bases ($E \in \{\QQ, \Qbar\}$), weight-$w$ dimensions $d_w^N = \dim_E(E \cdot \calZ_{N, w})$, and Hilbert series $\sum_{w \ge 0} d_w^N t^w$ transferred by Theorem~\ref{thm:cmzv}(2) from \cite{Del10,Gla16} (with $p, s \ge 0$ ranging over all nonnegative integers, taking the empty $p = 0$ factor to be~$1$, and for $p = 1$ using the single bottom entry $-1, \zeta_3, i, \zeta_6, \epsilon_1 \zeta_8$, respectively).}
+\label{tab:deligne-bases}
+\end{table}
+
+\subsection{Cited recent preprints}
+This paper depends on a single companion preprint \cite{Goe26a}---specifically \cite[Theorem 1.1 and Corollary 1.3]{Goe26a}, which establishes Grothendieck's period conjecture for $\MTM_{\QQ}(F)$ and joint algebraic independence of independent $\Ext^1$ extension periods over $\Qbar(\pi)$ for every number field $F \subset \CC$. As documented in \cite[\S1.1 and Table~2]{Goe26a}, those results rest on three groups of unrefereed preprints (\textbf{M1}, \textbf{P1}, \textbf{R1} in Table~\ref{tab:inputs}); our results inherit that exact dependency chain and invoke no further unrefereed preprint input. The recent preprints \cite{OAI-Cat} and \cite{OAI-Sch} are cited purely as literature context.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+\textbf{Input} & \textbf{Cited preprints} & \textbf{Used in} & \textbf{Role} \\
+\midrule
+\textbf{Companion} & Goel, \emph{Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field} \cite[Thm.~1.1, Cor.~1.3]{Goe26a} & \S\ref{sec:prim} (Lem.~\ref{lem:prim-criterion}), \S\ref{sec:cmzv} (Thm.~\ref{thm:cmzv}), hence \S\S\ref{sec:dirichlet}--\ref{sec:cmzv} & Period-map injectivity for $\MTM_{\QQ}(F)$ and joint algebraic independence over $\Qbar(\pi)$ of independent $\Ext^1$ periods across all weights $k \ge 1$ \\
+\addlinespace[4pt]
+\textbf{M1, P1, R1} & Inherited via \cite{Goe26a}: motivic universality \cite{KRS26a,KRS26b,CMRR,Gon19} (\textbf{M1}), period orbit bound \cite{OAI-Mon} (\textbf{P1}), and $p$-adic \'etale compatibility \cite{OAI-OZ} (\textbf{R1}) & Indirectly via \cite{Goe26a} & Establish \cite[Thm.~1.1 and Cor.~1.3]{Goe26a} (inherited verbatim; no further unrefereed preprint input is invoked) \\
+\bottomrule
+\end{tabular}
+\vspace{0.35\baselineskip}
+\caption{External unrefereed preprints used as inputs (full archive identifiers and repository links appear in the References).}
+\label{tab:inputs}
+\end{table}
+
+\subsection{Conventions and outline}
+Throughout this paper we refer to the Tate index $w \ge 0$ of $\QQ(-w)$ (motivic weight $2w$, dual to $\QQ(w)$ of motivic weight $-2w$) as the \emph{weight} (half-weight) of a motivic period, matching the standard MZV convention. Set $T := 2\pi i$. For every integer $N \ge 1$, fix the standard primitive root of unity $\zeta_N := e^{2\pi i/N} \in \CC$.
+
+Section~\ref{sec:prim} states and proves the primitive-extension algebraic independence criterion (Lemma~\ref{lem:prim-criterion}) from \cite[Theorem 1.1 and Corollary 1.3]{Goe26a}. Section~\ref{sec:dirichlet} proves the Gauss-sum polylogarithm formula, Galois eigenspace nonvanishing, and Theorem~\ref{thm:dirichlet}. Section~\ref{sec:hyperbolic} constructs the motivic Rogers dilogarithm isomorphism $\Psi_F : B(F)_{\QQ} \xrightarrow{\sim} V_2(F)$, proves complex-conjugation separation and Theorem~\ref{thm:hyperbolic}, and works out the sharpness triad (Whitehead link, figure-eight knot, and Weeks manifold). Section~\ref{sec:cmzv} proves Theorem~\ref{thm:cmzv} and records its exact structural scope. Section~\ref{sec:discussion} discusses open questions.
+
+\section{Primitive-Extension Independence Criterion}\label{sec:prim}
+
+For any number field $F \subset \Qbar \subset \CC$, let $G_F = \Gm \ltimes U_F$ be the motivic Galois group of $\MTM_{\QQ}(F)$ with respect to the canonical $\QQ$-valued graded fiber functor $\omega$ ($\omega_{\dR} \cong \omega \otimes_{\QQ} F$ canonically \cite[Prop.~2.10]{DG05}), and denote by $\calT_F := \Isom^\otimes(\omega_B, \omega_{\dR, \Qbar})|_{\MTM_{\QQ}(F)}$ the Betti--de Rham comparison torsor over $\Qbar$ (matching \cite[Theorem 1.1]{Goe26a}). By Borel's vanishing and Levine--Deligne--Goncharov \cite[\S1.6, journal Prop.~1.9]{DG05}, the pro-nilpotent Lie algebra $\mfu_F = \Lie(U_F)$ has completed abelianization $\mfu_F^{\ab} \cong \prod_{k \ge 1} V_k(F)^\vee$, whose continuous dual is the primitive space in the graded Hopf algebra $\calO(U_F) = \bigoplus_{w \ge 0} \calO(U_F)_w$:
+\begin{equation}\label{eq:prim-space}
+  \Prim\bigl(\calO(U_F)\bigr) \;=\; \ker\bigl(\bar\Delta : \calO(U_F)_{>0} \to \calO(U_F)_{>0} \otimes_{\QQ} \calO(U_F)_{>0}\bigr) \;=\; \bigoplus_{k \ge 1} V_k(F),
+\end{equation}
+where $\bar\Delta(x) = \Delta(x) - x \otimes 1 - 1 \otimes x$ is the reduced coproduct (with $\Delta f(u, v) = f(uv)$), and
+\begin{equation}\label{eq:vk-def}
+  V_k(F) \;:=\; \Ext^1_{\MTM_{\QQ}(F)}\bigl(\QQ(0), \QQ(k)\bigr) \;\cong\;
+  \begin{cases}
+    F^\times \otimes_{\ZZ} \QQ, & k = 1, \\
+    K_{2k-1}(F) \otimes_{\ZZ} \QQ, & k \ge 2.
+  \end{cases}
+\end{equation}
+
+For any $x \in V_k(F)$ ($k \ge 1$), let $\per(x) \in \CC / T^k \QQ$ denote its extension period $z(x) \bmod T^k \QQ$ from \cite[Corollary 1.3]{Goe26a} (defined from the $2$-step extension $0 \to \QQ(k) \to E_x \to \QQ(0) \to 0$ with unique $\mathrm{Fil}^0$-de Rham lift $e_{\dR}$ and any rational Betti lift $e_B$). Explicitly, under the Tannakian identification \eqref{eq:prim-space}, let $\calC \subset \MTM_{\QQ}(F)$ be any finitely generated full Tannakian subcategory containing $E_x$ and $\QQ(1)$ with $G_{\calC}^\omega := \Aut^\otimes(\omega|_{\calC}) = \Gm \ltimes U_{\calC}^\omega$, let $p_0 \in \Isom^\otimes(\omega_B|_{\calC}, \omega|_{\calC})(\QQ)$ be any rational splitting normalized by $\Gm(\QQ)$ to act as $1$ on $\QQ(1)$, and write the Betti--de Rham comparison point $P_{\calC} \in \Isom^\otimes(\omega_B|_{\calC}, \omega|_{\calC})(\CC)$ as $P_{\calC} p_0^{-1} = u \cdot \delta(T)$ with $u \in U_{\calC}^\omega(\CC)$ and grading cocharacter $\delta : \Gm \hookrightarrow G_{\calC}^\omega$ ($\delta(t) = t^n$ on $\QQ(n)$). Relative to the canonical graded $\omega$-basis of $E_x$ and the $p_0$-rational Betti basis, $u$ acts by $\begin{psmallmatrix} 1 & 0 \\ x(u) & 1 \end{psmallmatrix}$ and $\delta(T)$ by $\begin{psmallmatrix} 1 & 0 \\ 0 & T^k \end{psmallmatrix}$, so the Betti-to-de Rham comparison matrix of $E_x$ is $u \cdot \delta(T) = \begin{psmallmatrix} 1 & 0 \\ x(u) & T^k \end{psmallmatrix}$ and therefore $\per(x) \equiv x(u) \pmod{T^k \QQ}$ (changing $p_0$ adds a rational multiple of $T^k$). We extend $\per$ $\Qbar$-linearly to a map
+\[
+  \per : V_k(F) \otimes_{\QQ} \Qbar \longrightarrow \CC / T^k \Qbar.
+\]
+
+\begin{lemma}[Primitive-Extension Algebraic Independence Criterion]\label{lem:prim-criterion}
+Building on \cite[Theorem 1.1 and Corollary 1.3]{Goe26a}, let $F \subset \Qbar \subset \CC$ be a number field. For finitely many positive integers $k \in S \subset \ZZ_{\ge 1}$, let $S_k \subset V_k(F) \otimes_{\QQ} \Qbar$ be a finite $\Qbar$-linearly independent subset of primitive weight-$k$ classes. For each $v \in S_k$, choose any representative $\alpha_v \in \CC$ of $\per(v) \in \CC / T^k \Qbar$, and set $z_v := \lambda_v \alpha_v + c_v T^k$ for arbitrary scalars $\lambda_v \in \Qbar^\times$ and $c_v \in \Qbar$. Then the set
+\[
+  \{\pi\} \;\cup\; \bigcup_{k \in S} \{ z_v : v \in S_k \}
+\]
+is algebraically independent over $\Qbar$.
+\end{lemma}
+
+\begin{proof}
+For each $k \in S$, express the finitely many elements $v \in S_k$ as $\Qbar$-linear combinations of a finite subset of $V_k(F)$, and choose a $\QQ$-basis $e_{k,1}, \dots, e_{k, m_k}$ of the finite-dimensional $\QQ$-subspace $W_k \subset V_k(F)$ that they span. By \cite[Corollary 1.3]{Goe26a}, the extension periods $\{z(e_{k,j}) : k \in S,\ 1 \le j \le m_k\}$ (under any fixed rational Betti lifts) are jointly algebraically independent over $\Qbar(\pi)$, and $\pi$ is transcendental over $\Qbar$ (classically by Lindemann's theorem, and also from \cite[Theorem 1.1(2)]{Goe26a} on $\QQ(1)$). For each $k \in S$, the elements of $S_k$ are represented in the basis $\{e_{k,j}\}$ by an $|S_k| \times m_k$ matrix $A_k$ over $\Qbar$ of full row rank $|S_k|$; completing $A_k$ to an invertible matrix $\widetilde{A}_k \in \GL_{m_k}(\Qbar)$ sends the vector $(z(e_{k,j}))_j$ to an invertible $\Qbar$-linear transform whose first $|S_k|$ entries agree with $(\alpha_v)_{v \in S_k}$ modulo $T^k \Qbar$. Since invertible $\Qbar$-linear transformations, shifts in $T^k \Qbar \subset \Qbar(\pi)$, and rescalings by $\lambda_v \in \Qbar^\times$ preserve algebraic independence over $\Qbar(\pi)$, the set $\bigcup_{k \in S} \{z_v : v \in S_k\}$ is algebraically independent over $\Qbar(\pi)$, hence together with $\pi$ over $\Qbar$.
+\end{proof}
+
+\section{Catalan's Constant and Non-Critical Primitive Dirichlet \texorpdfstring{$L$}{L}-Values}\label{sec:dirichlet}
+
+For a primitive Dirichlet character $\chi$ of conductor $N \ge 1$, denote its Gauss sum by
+\[
+  \tau(\chi) \;:=\; \sum_{a \in (\ZZ/N\ZZ)^\times} \chi(a)\,\zeta_N^a \;\in\; \Qbar^\times, \qquad |\tau(\chi)| = \sqrt{N}.
+\]
+We prepare two self-contained lemmas before proving Theorem~\ref{thm:dirichlet}.
+
+\begin{lemma}[Gauss-Sum Polylogarithm Formula]\label{lem:gauss-polylog}
+Let $\chi$ be a primitive Dirichlet character of conductor $N \ge 1$ and let $k \ge 1$ be an integer with $(k, \chi) \neq (1, \one)$. Then:
+\begin{enumerate}
+\item For $N = 1$ ($\chi = \one$, $k \ge 2$), $\tau(\overline{\one})\, L(k, \one) = \zeta(k) = \Li_k(1)$.
+\item For $N \ge 2$,
+\[
+  \tau(\overline{\chi})\, L(k, \chi) \;=\; \sum_{a \in (\ZZ/N\ZZ)^\times} \overline{\chi}(a)\, \Li_k(\zeta_N^a),
+\]
+where $\Li_k(z) = \sum_{m=1}^{\infty} z^m / m^k$ (convergent on $|z| = 1, z \neq 1$ for $k = 1$ by Dirichlet's test, and absolutely convergent for $k \ge 2$).
+\item Whenever $\chi(-1) = (-1)^{k-1}$ and $N \ge 2$, we have the conjugate-symmetrized identity
+\[
+  \tau(\overline{\chi})\, L(k, \chi) \;=\; \frac{1}{2} \sum_{a \in (\ZZ/N\ZZ)^\times} \overline{\chi}(a)\,\Bigl(\Li_k(\zeta_N^a) + (-1)^{k-1} \Li_k(\zeta_N^{-a})\Bigr).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Assertion (1) is immediate. For $N \ge 2$, because $\chi$ is primitive of conductor $N$, standard Gauss-sum orthogonality holds for every integer $m \ge 1$ without coprimality restriction:
+\[
+  \sum_{a \in (\ZZ/N\ZZ)^\times} \overline{\chi}(a)\,\zeta_N^{am} \;=\; \tau(\overline{\chi})\,\chi(m).
+\]
+Indeed, if $\gcd(m, N) = 1$, reindexing $b \equiv am \pmod N$ gives $\overline{\chi}(a) = \chi(m)\overline{\chi}(b)$; if $d = \gcd(m, N) > 1$, then $\overline{\chi}$ is nontrivial on $\ker\bigl((\ZZ/N\ZZ)^\times \twoheadrightarrow (\ZZ/(N/d)\ZZ)^\times\bigr)$ by primitivity, so the sum over each fiber of $a \mapsto am \bmod N$ vanishes, matching $\chi(m) = 0$. For $k \ge 2$, multiplying by $m^{-k}$ and summing over $m \ge 1$ (justified by absolute convergence) yields (2). For $k = 1$ and $N \ge 2$, both $L(1, \chi) = \sum_{m \ge 1} \chi(m)/m$ and $\Li_1(\zeta_N^a) = \sum_{m \ge 1} \zeta_N^{am}/m$ ($a \not\equiv 0 \bmod N$) converge conditionally, so summing the finite partial sums $\sum_{m=1}^R$ and letting $R \to \infty$ gives (2) directly without invoking Abel's theorem. Finally, reindexing $a \mapsto -a$ and using $\overline{\chi}(-a) = \overline{\chi}(-1)\overline{\chi}(a) = (-1)^{k-1}\overline{\chi}(a)$ gives (3).
+\end{proof}
+
+\begin{lemma}[Galois Eigenspace Nonvanishing in $V_k(\QQ(\zeta_N))$]\label{lem:galois-nonvanishing}
+Let $k \ge 1$ and let $\chi$ be a primitive Dirichlet character of conductor $N \ge 1$ with $(k, \chi) \neq (1, \one)$ and $\chi(-1) = (-1)^{k-1}$. Set $F_N := \QQ(\zeta_N)$ and $G_N := \Gal(F_N/\QQ) \cong (\ZZ/N\ZZ)^\times$, where $\sigma_b \in G_N$ sends $\zeta_N \mapsto \zeta_N^b$. Then there exists a nonzero element $v_{k, \chi} \in \bigl(V_k(F_N) \otimes_{\QQ} \Qbar\bigr)_{\chi}$ in the $\chi$-isotypic component for $G_N$ (i.e., $\sigma_b(v_{k,\chi}) = \chi(b)\, v_{k,\chi}$ for all $b \in (\ZZ/N\ZZ)^\times$) whose period satisfies
+\[
+  \per(v_{k, \chi}) \;\equiv\; \tau(\overline{\chi})\, L(k, \chi) \pmod{(2\pi i)^k \Qbar}.
+\]
+\end{lemma}
+
+\begin{proof}
+We treat three cases.
+
+\emph{Case 1: $N = 1$ ($\chi = \one$, $k \ge 3$ odd).} By Deligne--Goncharov \cite[\S\S6.6--6.10 \& journal Prop.~1.9(i)]{DG05}, the depth-$1$ coordinate at $1$ in weight $k \ge 3$ dualizes to a rational extension class $\ell_k(1) \in V_k(\QQ) = \Ext^1_{\MTM_{\QQ}(\QQ)}(\QQ(0), \QQ(k))$ whose period (fixing the uniform sign convention for all roots of unity below) is $\zeta(k) = \tau(\overline{\one})\, L(k, \one) \pmod{T^k \QQ}$, and $\ell_k(1) \neq 0$ because $\RePart \zeta(k) = \zeta(k) > 0$.
+
+\emph{Case 2: $N \ge 2$ and $k = 1$ ($\chi \neq \one$, $\chi(-1) = +1$, so $N \ge 5$).} In $V_1(F_N) = F_N^\times \otimes_{\ZZ} \QQ$, the Kummer extension associated to $u \in F_N^\times$ has period $\log u \pmod{2\pi i \QQ}$. Define
+\[
+  v_{1, \chi} \;:=\; -\sum_{a \in (\ZZ/N\ZZ)^\times} (1 - \zeta_N^a) \otimes \overline{\chi}(a) \;\in\; V_1(F_N) \otimes_{\QQ} \Qbar.
+\]
+For every $b \in (\ZZ/N\ZZ)^\times$, reindexing $a' \equiv ab \pmod N$ gives
+\[
+  \sigma_b(v_{1, \chi}) \;=\; -\sum_{a} (1 - \zeta_N^{ab}) \otimes \overline{\chi}(a) \;=\; \chi(b)\!\left(-\sum_{a'} (1 - \zeta_N^{a'}) \otimes \overline{\chi}(a')\right) \;=\; \chi(b)\, v_{1, \chi},
+\]
+so $v_{1, \chi}$ lies in the $\chi$-eigenspace. Since $-\log(1 - \zeta_N^a) = \Li_1(\zeta_N^a) \pmod{2\pi i \QQ}$ for every $a \in (\ZZ/N\ZZ)^\times$, Lemma~\ref{lem:gauss-polylog}(2) gives
+\[
+  \per(v_{1, \chi}) \;\equiv\; \sum_{a \in (\ZZ/N\ZZ)^\times} \overline{\chi}(a)\, \Li_1(\zeta_N^a) \;=\; \tau(\overline{\chi})\, L(1, \chi) \pmod{2\pi i \Qbar}.
+\]
+To show $v_{1, \chi} \neq 0$, extend the real logarithm $\log|\cdot| : F_N^\times \otimes_{\ZZ} \QQ \to \RR$ $\CC$-linearly to $\Lambda : V_1(F_N) \otimes_{\QQ} \CC \to \CC$. Since $\RePart \Li_1(\zeta_N^a) = -\log|1 - \zeta_N^a|$ and $\overline{\chi}(-a) = \overline{\chi}(a)$ ($\chi$ even), Lemma~\ref{lem:gauss-polylog}(3) yields
+\[
+  \Lambda(v_{1, \chi}) \;=\; -\sum_{a} \overline{\chi}(a)\log|1 - \zeta_N^a| \;=\; \frac{1}{2}\sum_{a} \overline{\chi}(a)\bigl(\Li_1(\zeta_N^a) + \Li_1(\zeta_N^{-a})\bigr) \;=\; \tau(\overline{\chi})\, L(1, \chi) \;\neq\; 0,
+\]
+by Dirichlet's nonvanishing theorem $L(1, \chi) \neq 0$ and $|\tau(\overline{\chi})| = \sqrt{N} > 0$. Hence $v_{1, \chi} \neq 0$.
+
+\emph{Case 3: $N \ge 3$ and $k \ge 2$ ($\chi(-1) = (-1)^{k-1}$; no primitive character has conductor $N = 2$).} For each $a \in (\ZZ/N\ZZ)^\times$, let $\ell_k(\zeta_N^a) \in V_k(F_N) = \Ext^1_{\MTM_{\QQ}(F_N)}(\QQ(0), \QQ(k))$ be the classical Beilinson--Deligne--Goncharov depth-$1$ motivic polylogarithm class at $\zeta_N^a$ (cf.\ Beilinson--Deligne, Huber--Wildeshaus, and \cite[\S\S5.16--5.17, \S\S6.6--6.10, (6.6.1), (6.7.1), (6.10.1)--(6.10.2) \& Lemma~6.11]{DG05}, dualizing the weight-$k$ coordinate indexed by $\zeta_N^{-a}$ from the depth-$1$ quotient of $\pi_1^{\mot}(\PP^1_{F_N} \setminus \{0, \mu_N, \infty\}; \vec{1}_0, -\vec{1}_1)$). Directly in the truncated path-module quotient $\mathcal{P}ol_k(\zeta_N^a)$ constructed in Steps~1--2 of Lemma~\ref{lem:rogers} below, the Kummer coordinate $A = [\zeta_N^a] \in V_1(F_N)$ vanishes rationally because $(\zeta_N^a)^N = 1$, so the positive-length basis vectors span a direct sum of Tate lines $\bigoplus_{j=1}^k \QQ(j)$. Quotienting out all of these lines except the $k$-th yields a pure $2$-step extension $\ell_k(\zeta_N^a) \in V_k(F_N)$ with primitive coordinate $B_k$, whose extension period (computed along the tangential path $\gamma$ departing $\vec{1}_0$ by a small positive circular arc of angle $2\pi a/N$ followed by the radial segment $t \mapsto t\zeta_N^a$ ($0 < t \le 1$), where $\log_\gamma(\zeta_N^a) = \frac{a}{N} T \in T \QQ$ forces columns $1, \dots, k - 1$ to have weight-$k$ entries in $T^k \QQ$, so quotienting out $\bigoplus_{j=1}^{k-1} \QQ(j)$ preserves the weight-$k$ period modulo $T^k \QQ$ verbatim) is $\Li_k(\sigma(\zeta_N^a)) = \sum_{m \ge 1} \sigma(\zeta_N^a)^m / m^k \pmod{T^k \QQ}$ at every embedding $\sigma : F_N \hookrightarrow \CC$ (any uniform choice of sign or nonzero rational normalization factor is absorbed by the scalars $\lambda_v \in \Qbar^\times$ in Lemma~\ref{lem:prim-criterion}). By Galois equivariance of the cyclotomic elements (uniquely detected by the all-embeddings Borel regulator injection \cite{Bor77}), $\sigma_b(\ell_k(\zeta_N^a)) = \ell_k(\zeta_N^{ab})$. Define
+\[
+  v_{k, \chi} \;:=\; \sum_{a \in (\ZZ/N\ZZ)^\times} \ell_k(\zeta_N^a) \otimes \overline{\chi}(a) \;\in\; V_k(F_N) \otimes_{\QQ} \Qbar.
+\]
+As in Case~2, $\sigma_b(v_{k, \chi}) = \chi(b)\, v_{k, \chi}$, and Lemma~\ref{lem:gauss-polylog}(2) gives $\per(v_{k, \chi}) \equiv \tau(\overline{\chi})\, L(k, \chi) \pmod{T^k \Qbar}$. To show $v_{k, \chi} \neq 0$ (matching the cyclotomic regulator nonvanishing of \cite[Lemma~6.11]{DG05}), consider the projection
+\begin{equation*}
+  \mathrm{pr}_k : \CC / T^k \QQ \longrightarrow \CC, \qquad \mathrm{pr}_k(z) \;:=\; \frac{1}{2}\bigl(z + (-1)^{k-1}\bar z\bigr),
+\end{equation*}
+which is well-defined because $T^k = (2\pi i)^k$ satisfies $T^k + (-1)^{k-1}\overline{T^k} = 0$. Composing with $\per$ yields a $\QQ$-linear map $r_k := \mathrm{pr}_k \circ \per : V_k(F_N) \to \CC$, which extends $\CC$-linearly to $r_k^{\CC} : V_k(F_N) \otimes_{\QQ} \CC \to \CC$. Using $\overline{\Li_k(\zeta_N^a)} = \Li_k(\zeta_N^{-a})$ and Lemma~\ref{lem:gauss-polylog}(3), we obtain
+\[
+\begin{aligned}
+  r_k^{\CC}(v_{k, \chi})
+  &\;=\; \sum_{a \in (\ZZ/N\ZZ)^\times} \overline{\chi}(a)\, \mathrm{pr}_k\bigl(\Li_k(\zeta_N^a)\bigr) \\
+  &\;=\; \frac{1}{2} \sum_{a \in (\ZZ/N\ZZ)^\times} \overline{\chi}(a)\,\Bigl(\Li_k(\zeta_N^a) + (-1)^{k-1}\Li_k(\zeta_N^{-a})\Bigr) \;=\; \tau(\overline{\chi})\, L(k, \chi).
+\end{aligned}
+\]
+Because $k \ge 2$, the Euler product $L(k, \chi) = \prod_p (1 - \chi(p) p^{-k})^{-1}$ converges absolutely and is nonzero, and $|\tau(\overline{\chi})| = \sqrt{N} > 0$, so $r_k^{\CC}(v_{k, \chi}) \neq 0$, whence $v_{k, \chi} \neq 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dirichlet}]
+It suffices to prove algebraic independence over $\Qbar$ for every finite subset
+\[
+  \{\pi\} \;\cup\; \{\log p_1, \dots, \log p_r\} \;\cup\; \bigcup_{k=1}^{K} \bigl\{ L(k, \chi) : \chi \in \calC_k \bigr\},
+\]
+where $p_1, \dots, p_r$ are distinct rational primes and each $\calC_k$ is a finite set of primitive Dirichlet characters with $\chi(-1) = (-1)^{k-1}$ (and $\one \notin \calC_1$). Let $D \ge 1$ be the least common multiple of the conductors of all $\chi \in \bigcup_{k=1}^K \calC_k$, and set $F := \QQ(\zeta_D)$ with $G_D := \Gal(F/\QQ) \cong (\ZZ/D\ZZ)^\times$.
+
+For every $N \mid D$ and every $k \ge 1$, base change $F_N \hookrightarrow F$ induces an injective map $V_k(F_N) \hookrightarrow V_k(F)$: for $k = 1$, $F_N^\times \otimes \QQ \hookrightarrow F^\times \otimes \QQ$ is immediate; for $k \ge 2$, Galois transfer satisfies $\frac{1}{[F:F_N]}\Tr_{F/F_N} \circ \res_{F/F_N} = \id$ on $K_{2k-1}(F_N) \otimes \QQ$. Identifying $v_{k, \chi} \in V_k(F_N) \otimes_{\QQ} \Qbar$ with its image in $V_k(F) \otimes_{\QQ} \Qbar$, the class $v_{k, \chi}$ is nonzero and transforms under $G_D$ by the \emph{inflated character} $\widetilde{\chi} : (\ZZ/D\ZZ)^\times \twoheadrightarrow (\ZZ/N\ZZ)^\times \xrightarrow{\chi} \Qbar^\times$.
+
+Crucially, distinct primitive Dirichlet characters $\chi \neq \chi'$ of conductors dividing $D$ induce distinct characters $\widetilde{\chi} \neq \widetilde{\chi}'$ of $G_D$ (in particular, if $\chi$ is non-real, $\widetilde{\overline{\chi}} = \overline{\widetilde{\chi}} \neq \widetilde{\chi}$). Therefore:
+\begin{itemize}
+\item For each $k \ge 2$, the nonzero vectors $\{v_{k, \chi} : \chi \in \calC_k\}$ lie in pairwise distinct $G_D$-eigenspaces of $V_k(F) \otimes_{\QQ} \Qbar$, hence are $\Qbar$-linearly independent.
+\item For $k = 1$, the Kummer classes $\{p_1 \otimes 1, \dots, p_r \otimes 1\} \subset \QQ^\times \otimes_{\ZZ} \Qbar = (V_1(F) \otimes_{\QQ} \Qbar)_{\one}$ are $\Qbar$-linearly independent by unique prime factorization and lie in the trivial $G_D$-eigenspace $\one$, whereas the nonzero vectors $\{v_{1, \chi} : \chi \in \calC_1\}$ lie in pairwise distinct nontrivial $G_D$-eigenspaces $\widetilde{\chi} \neq \one$. Hence $\{p_1 \otimes 1, \dots, p_r \otimes 1\} \cup \{v_{1, \chi} : \chi \in \calC_1\}$ is $\Qbar$-linearly independent in $V_1(F) \otimes_{\QQ} \Qbar$.
+\end{itemize}
+Applying Lemma~\ref{lem:prim-criterion} over $F$ with scalars $\lambda_{k, \chi} = \tau(\overline{\chi})^{-1} \in \Qbar^\times$ and $\lambda_{1, p_j} = 1$ proves that $\{\pi\} \cup \{\log p_j\} \cup \{L(k, \chi)\}$ is algebraically independent over $\Qbar$. Assertions (1) and (2) are immediate specializations.
+\end{proof}
+
+\begin{remark}[Relation to classical weight-$1$ results and recent preprints]
+At weight $k = 1$, $\Qbar$-linear independence of $\QQ$-linearly independent logarithms of algebraic numbers (hence of $\{\log p\}$ and even $L(1, \chi)$) is classical by Baker's theorem, while full algebraic independence of the weight-$1$ slice $\{\pi\} \cup \{\log p\} \cup \{L(1, \chi) : \chi \neq \one \text{ even primitive}\}$ follows from Schanuel's conjecture \cite{Lan66} (claimed in the December 2026 preprint \cite{OAI-Sch}). Similarly, \cite{OAI-Cat} announced the irrationality of $G = L(2, \chi_{-4})$, and \cite{OAI-OZ} (whose $p$-adic \'etale compatibility enters as input \textbf{R1} of \cite{Goe26a}) treated unramified $\MTM_{\QQ}(\ZZ)$, establishing odd zeta value algebraic independence over $\Qbar$ and level-$1$ MZVs over both $\QQ$ and $\Qbar$. Theorem~\ref{thm:dirichlet} establishes transcendence of $G$ and full \emph{joint} algebraic independence over $\Qbar$ across all weights $k \ge 1$ directly from \cite{Goe26a} (with the weight-$1$ slice imported via \cite{Goe26a} and its inputs \textbf{M1}, \textbf{P1}, \textbf{R1}, without invoking \cite{OAI-Sch} or Schanuel's conjecture).
+\end{remark}
+
+\section{Hyperbolic \texorpdfstring{$3$}{3}-Manifold Volumes, Chern--Simons Invariants, and the Bloch Group}\label{sec:hyperbolic}
+
+For any field $F \subset \CC$, let $P(F)$ be the pre-Bloch group---the quotient of $\ZZ[F \setminus \{0, 1\}]$ by the Suslin five-term relation and the six-term $S_3$-orbit relations, with the standard even/odd $S_3$-permutation sign convention of \cite[\S2.1, p.~3]{NY99}:
+\[
+  [z] \;=\; [1 - 1/z] \;=\; [1/(1 - z)] \;=\; -[1/z] \;=\; -[z/(z - 1)] \;=\; -[1 - z],
+\]
+and let
+\[
+  B(F) \;:=\; \ker\!\Bigl(\lambda : P(F) \longrightarrow \bigwedge\nolimits^2_{\ZZ} F^\times,\quad [z] \longmapsto 2\bigl(z \wedge (1 - z)\bigr)\Bigr)
+\]
+be the Bloch group of $F$ \cite[Def.~2.1]{NY99}. Set $B(F)_{\QQ} := B(F) \otimes_{\ZZ} \QQ$. For any subfield $L \subset \CC$ closed under complex conjugation $c(z) = \bar z$, $c$ acts on $B(L)_{\QQ}$ by $c([z]) = [\bar z]$, yielding the eigenspace decomposition
+\[
+  B(L)_{\QQ} \;=\; B(L)_{\QQ}^+ \;\oplus\; B(L)_{\QQ}^-, \qquad x^{\pm} \;:=\; \frac{1}{2}\bigl(x \pm c(x)\bigr).
+\]
+Passing to the direct limit over all number fields $L \subset \Qbar \subset \CC$ gives $B(\Qbar)_{\QQ} = B(\Qbar)_{\QQ}^+ \oplus B(\Qbar)_{\QQ}^-$.
+
+For every oriented finite-volume hyperbolic $3$-manifold $M = \HH^3 / \Gamma$ (cusped or closed), its invariant trace field $k(M) = \QQ(\{\tr(\gamma)^2 : \gamma \in \Gamma\}) \subset \CC$ is a number field by Mostow--Prasad rigidity \cite[\S1]{NY99}. By Neumann--Yang \cite[Thms.~1.1, 1.2, 1.3 \& Cor.~6.2]{NY99}, $M$ has a well-defined Bloch invariant $\beta(M) \in B(k(M))_{\QQ}$ (integrally in $B(k(M))$ when $M$ is cusped) whose Bloch regulator $\rho(\beta(M)) = \frac{i}{2\pi^2}(\vol(M) + i\CS(M)) \in \CC/\QQ$ \cite[Thm.~1.3]{NY99} satisfies
+\begin{equation}\label{eq:ny-regulator}
+  2\pi^2\, \rho\bigl(\beta(M)\bigr) \;\equiv\; i\,\vol(M) - \CS(M) \pmod{\pi^2 \QQ},
+\end{equation}
+where $\rho : B(\CC) \to \CC/\QQ$ is the Bloch regulator \cite[\S7]{NY99}, $\vol(M) = D_2(\beta(M)) > 0$ is the hyperbolic volume via the Bloch--Wigner dilogarithm $D_2(z) = \ImPart \Li_2(z) + \arg(1 - z)\log|z|$, and $\CS(M) \in \RR/\pi^2 \ZZ$ is the Chern--Simons invariant.
+
+For any primitive odd Dirichlet character $\chi$ of conductor $N \ge 3$, recall from Lemma~\ref{lem:galois-nonvanishing} that the weight-$2$ element $v_{2, \chi} = \sum_{a \in (\ZZ/N\ZZ)^\times} \overline{\chi}(a)\, \ell_2(\zeta_N^a)$ lies in $V_2(\QQ(\zeta_N))^- \otimes_{\QQ} \Qbar$ because $c(\ell_2(\zeta_N^a)) = \ell_2(\zeta_N^{-a})$ and $\overline{\chi}(-1) = -1$.
+
+\begin{lemma}[Motivic Rogers Dilogarithm Primitivity and Identification with $2\pi^2 \rho$]\label{lem:rogers}
+Let $F \subset \CC$ be a number field. There is a canonical $\QQ$-linear isomorphism
+\[
+  \Psi_F : B(F)_{\QQ} \;\xrightarrow{\ \sim\ }\; V_2(F) \;=\; \Prim\bigl(\calO(U_F)\bigr)_2 \;=\; \Ext^1_{\MTM_{\QQ}(F)}\bigl(\QQ(0), \QQ(2)\bigr),
+\]
+compatible with field extensions and complex conjugation, such that for every $\beta \in B(F)_{\QQ}$,
+\[
+  \per\bigl(\Psi_F(\beta)\bigr) \;\equiv\; 2\pi^2\, \rho(\beta) \pmod{\pi^2 \QQ}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Suslin's theorem \cite[Thm.~5.2]{Sus90}, $B(F)_{\QQ} \xrightarrow{\sim} K_3^{\ind}(F) \otimes \QQ = K_3(F) \otimes \QQ$ (since $K_3^{\mathrm{M}}(F)$ is $2$-torsion for a number field), and by Levine--Deligne--Goncharov \cite[journal Prop.~1.9]{DG05}, $K_3(F) \otimes \QQ \xrightarrow{\sim} V_2(F) = \Prim(\calO(U_F))_2$ (the motivic dilogarithm identification of $B(F)_{\QQ}$ with weight-$2$ extensions is due classically to Bloch, Beilinson--Deligne, Suslin \cite{Sus90}, Zagier, Huber--Wildeshaus, and Goncharov \cite{Gon05}). We give a self-contained Hopf-algebraic realization of $\Psi_F$ in the exact primitive coordinates of $\calO(U_F)$ and verify both real and imaginary parts of the period formula in four steps.
+
+Let $K(F) := \ker\bigl(\lambda : \QQ[F \setminus \{0, 1\}] \to (\bigwedge^2_{\ZZ} F^\times) \otimes \QQ,\ [z] \mapsto 2(z \wedge (1 - z))\bigr)$, so that $B(F)_{\QQ} = K(F) / R_{\mathrm{rel}}(F)$, where $R_{\mathrm{rel}}(F) \subset K(F)$ is generated by all Suslin five-term relations and the $S_3$-orbit relations above. Take any $\beta = \sum_{j=1}^m c_j [z_j] \in K(F)$ ($c_j \in \QQ$, $z_j \in F \setminus \{0, 1\}$), so $\sum_{j=1}^m c_j (z_j \wedge (1 - z_j)) = 0$ in $(\bigwedge^2_{\ZZ} F^\times) \otimes \QQ$.
+
+\emph{Step 1: Motivic stability of the polylogarithm quotient.} On the truncated path-homology module of $\PP^1_F \setminus \{0, 1, \infty\}$ from $\vec{1}_0$ to $z \in F \setminus \{0, 1\}$ (rightmost-letter-first word convention with $a = dt/t$ and $b = dt/(1 - t)$, adjusting the puncture generator at $1$ to $b$), retain the empty word $1$ and $b, ab, \dots, a^{k-1}b$ ($k = 2$ here, and arbitrary $k \ge 1$ for Case~3 of Lemma~\ref{lem:galois-nonvanishing}). In the canonical graded fiber $\omega$, an element $u \in U_F$ acts on the loop algebra at $\vec{1}_0$ by fixing $a$ and conjugating $b$ by the change of the path from $\vec{1}_0$ to $-\vec{1}_1$ \cite[journal (5.9.1)--(5.9.5); arXiv (5.11.1)--(5.11.5)]{DG05}. Because the Kummer ratio of $\vec{1}_0$ to $-\vec{1}_1$ is $1$, that conjugator is $1$ modulo the ideal generated by $b$ \cite[Prop.~6.6]{DG05}, so $b$ changes only by words containing at least two $b$'s. On the path module from $\vec{1}_0$ to $z$, $u$ multiplies on the left by the change of path to $z$. Neither operation maps a discarded word (ending in $a$, containing at least two $b$'s, or of length $> k$) into a retained word, so the kernel is a graded $G_F$-stable subobject and the quotient $\mathcal{P}ol_k(z)$ is an object of $\MTM_{\QQ}(F)$.
+
+\emph{Step 2: Unipotent matrix and reduced coproduct.} In $\mathcal{P}ol_k(z)$, any $u \in U_F$ acts by the lower-triangular unipotent matrix with first column $(1, B_1(u), \dots, B_k(u))^t$ and $(i, j)$-entry $A(u)^{i-j}/(i-j)!$ for $i \ge j \ge 1$ (as the pure-$a$ subalgebra is group-like), where $A \in \calO(U_F)_1$ is the Kummer coordinate of $z$ ($\log^{\mfm} z$) and $B_1 \in \calO(U_F)_1$ is the Kummer coordinate of $(1 - z)^{-1}$ ($-\log^{\mfm}(1 - z)$). Matrix multiplication gives $\bar\Delta B_2 = A \otimes B_1$ under $\Delta f(u, v) = f(uv)$ (cf.~\cite[\S2]{Gon05}). Consequently, the \emph{motivic Rogers coordinate}
+\[
+  R^{\mfm}(z) \;:=\; B_2 - \frac{1}{2} A B_1 \;=\; B_2 + \frac{1}{2} \log^{\mfm}(z)\log^{\mfm}(1 - z) \;\in\; \calO(U_F)_2
+\]
+has alternating reduced coproduct
+\[
+  \bar\Delta\bigl(R^{\mfm}(z)\bigr) \;=\; \frac{1}{2}\bigl(A \otimes B_1 - B_1 \otimes A\bigr) \;=\; -\frac{1}{2}\Bigl(\log^{\mfm}(z) \otimes \log^{\mfm}(1 - z) - \log^{\mfm}(1 - z) \otimes \log^{\mfm}(z)\Bigr).
+\]
+Summing over $j = 1, \dots, m$ with coefficients $c_j$ and using $\sum_{j=1}^m c_j (z_j \wedge (1 - z_j)) = 0$ in $(\bigwedge^2 F^\times) \otimes \QQ$ gives $\bar\Delta\bigl(\sum_{j=1}^m c_j R^{\mfm}(z_j)\bigr) = 0$, defining a $\QQ$-linear map
+\[
+  \widetilde{\Psi}_F : K(F) \longrightarrow \Prim\bigl(\calO(U_F)\bigr)_2 \;=\; V_2(F), \qquad \beta = \sum_{j=1}^m c_j [z_j] \longmapsto \sum_{j=1}^m c_j R^{\mfm}(z_j).
+\]
+
+\emph{Step 3: Betti normalization and common $\QQ$-linear log lift.} For each $j$, choose a path $\gamma_j$ on $\PP^1(\CC) \setminus \{0, 1, \infty\}$ from $\vec{1}_0$ to $z_j$, giving branches $\log_{\gamma_j}(z_j)$, $\log_{\gamma_j}(1 - z_j)$, and $\Li_2^{(\gamma_j)}(z_j)$. Take $\gamma_j$ as column $0$ of the Betti-to-de Rham comparison matrix of $\mathcal{P}ol_2(z_j)$; take column $1$ as the difference obtained by inserting a negative loop around $1$ at the start (reached along $(0, 1)$, so $-\log(1 - z_j)$ increases by $T = 2\pi i$ and $\Li_2$ shifts by $T \log_{\gamma_j}(z_j) \bmod T^2 \QQ$ by analytic continuation from $1$); and take column $2$ as the transported commutator around $0$ and $1$ minus the original path (oriented so its bottom entry is $T^2$), subtracting a rational multiple of column $2$ from column $1$ if needed so the $(2, 1)$ entry equals $T \log_{\gamma_j}(z_j)$ (matching \cite[\S2]{Gon05}, \cite[\S7]{NY99}):
+\[
+  \begin{pmatrix}
+    1 & 0 & 0 \\
+    -\log_{\gamma_j}(1 - z_j) & T & 0 \\
+    \Li_2^{(\gamma_j)}(z_j) & T \log_{\gamma_j}(z_j) & T^2
+  \end{pmatrix}.
+\]
+Let $\calC \subset \MTM_{\QQ}(F)$ be a finitely generated full Tannakian subcategory containing all $\mathcal{P}ol_2(z_j)$, $\QQ(1)$, and the Kummer extensions of the finitely generated subgroup $\Gamma_0 := \langle z_j, 1 - z_j \rangle \subset F^\times$. Let $G_{\calC}^\omega := \Aut^\otimes(\omega|_{\calC}) = \Gm \ltimes U_{\calC}^\omega$ over $\QQ$, with canonical grading cocharacter $\delta : \Gm \hookrightarrow G_{\calC}^\omega$ acting on $\QQ(n)$ by $t \mapsto t^n$. Since $H^1(\QQ, \Gm \ltimes U_{\calC}^\omega) = 1$ (Hilbert's Theorem~90 and vanishing of $H^1$ for split unipotent groups in characteristic zero), the rational torsor $T_{\calC}^0 := \Isom^\otimes(\omega_B|_{\calC}, \omega|_{\calC})$ over $\QQ$ admits a point $p_0 \in T_{\calC}^0(\QQ)$, which we normalize by $\Gm(\QQ)$ to act as $1$ on $\QQ(1)$. Letting $P_{\calC} \in T_{\calC}^0(\CC)$ denote the Betti--de Rham comparison point and writing $P_{\calC} p_0^{-1} = u \cdot \delta(T)$ in $G_{\calC}^\omega(\CC)$ with $u \in U_{\calC}^\omega(\CC)$, evaluating weight-$1$ primitives on $u$ yields a single common $\QQ$-linear homomorphism $\ell : \Gamma_0 \otimes \QQ \to \CC$, $\ell(x) := (\log^{\mfm} x)(u)$, satisfying $\ell(x) \equiv \log x \pmod{T \QQ}$ for every $x \in \Gamma_0$. Write
+\[
+  \ell(z_j) \;=\; \log_{\gamma_j}(z_j) + T r_j, \qquad \ell(1 - z_j) \;=\; \log_{\gamma_j}(1 - z_j) + T s_j \qquad (r_j, s_j \in \QQ).
+\]
+Relative to the matrix above, the rational Betti basis defined by $p_0$ has $(1, 0)$ and $(2, 1)$ entries $-\ell(1 - z_j)$ and $T \ell(z_j)$, obtained by the rational triangular column change adding $-s_j$ times column $1$ to column $0$ (modulo column $2$) and $r_j$ times column $2$ to column $1$. Consequently,
+\[
+  B_2(u) \;\equiv\; \Li_2^{(\gamma_j)}(z_j) - T s_j \ell(z_j) \pmod{T^2 \QQ},
+\]
+and by the Tannakian period formula $\per(x) \equiv x(u) \pmod{T^2 \QQ}$ established in \S\ref{sec:prim} (since the matrix $u \cdot \delta(T)$ on the $2$-step extension associated to $\widetilde{\Psi}_F(\beta) = \sum_{j=1}^m c_j R^{\mfm}(z_j) \in \Prim(\calO(U_{\calC}^\omega))_2 \subset V_2(F)$ has off-diagonal entry $\widetilde{\Psi}_F(\beta)(u)$), evaluating $\widetilde{\Psi}_F(\beta)$ at $u$ yields its extension period modulo $T^2 \QQ$:
+\begin{equation}\label{eq:per-rogers}
+  \per\bigl(\widetilde{\Psi}_F(\beta)\bigr) \;\equiv\; \sum_{j=1}^m c_j \Bigl(\Li_2^{(\gamma_j)}(z_j) - T s_j \ell(z_j) + \frac{1}{2}\ell(z_j)\ell(1 - z_j)\Bigr) \pmod{T^2 \QQ}.
+\end{equation}
+
+\emph{Step 4: Exact comparison with $2\pi^2 \rho(\beta)$.} Compare \eqref{eq:per-rogers} with Neumann--Yang's rationalized Bloch regulator \cite[\S7, pp.~12--13]{NY99}:
+\[
+\begin{aligned}
+  \rho(\beta) &\;=\; \sum_{j=1}^m c_j \left(\frac{\log_{\gamma_j} z_j}{T} \wedge \frac{\log_{\gamma_j}(1-z_j)}{T} + 1 \wedge \frac{R^{(\gamma_j)}(z_j)}{2\pi^2}\right) \\
+  &\;\in\; \ker\Bigl((\CC \wedge_{\ZZ} \CC) \otimes_{\ZZ} \QQ \longrightarrow (\CC^\times \wedge_{\ZZ} \CC^\times) \otimes_{\ZZ} \QQ\Bigr) \;\cong\; \CC/\QQ,
+\end{aligned}
+\]
+(where the map is induced by $w \mapsto e^{2\pi i w}$ and the isomorphism identifies $1 \wedge \tau \leftrightarrow \tau \bmod \QQ$), where $R^{(\gamma_j)}(z_j) = \Li_2^{(\gamma_j)}(z_j) + \frac{1}{2}\log_{\gamma_j}(z_j)\log_{\gamma_j}(1-z_j)$. Substituting $\log_{\gamma_j}(z_j) = \ell(z_j) - T r_j$ and $\log_{\gamma_j}(1-z_j) = \ell(1-z_j) - T s_j$:
+\begin{itemize}
+\item In the exterior product, $\sum_j c_j \bigl(\frac{\ell(z_j)}{T} \wedge \frac{\ell(1-z_j)}{T}\bigr) = 0$ because $\ell$ is $\QQ$-linear and $\sum_j c_j (z_j \wedge (1-z_j)) = 0$, leaving $1 \wedge \sum_{j=1}^m c_j \frac{s_j \ell(z_j) - r_j \ell(1-z_j)}{T}$.
+\item Expanding $R^{(\gamma_j)}(z_j) = \Li_2^{(\gamma_j)}(z_j) + \frac{1}{2}\ell(z_j)\ell(1-z_j) - \pi i (r_j \ell(1-z_j) + s_j \ell(z_j)) - 2\pi^2 r_j s_j$ and adding $2\pi^2 \cdot \frac{s_j \ell(z_j) - r_j \ell(1-z_j)}{T} = -\pi i s_j \ell(z_j) + \pi i r_j \ell(1-z_j)$, the $r_j \ell(1-z_j)$ terms cancel identically, yielding
+\[
+  2\pi^2 \rho(\beta) \;\equiv\; \sum_{j=1}^m c_j \Bigl(\Li_2^{(\gamma_j)}(z_j) - T s_j \ell(z_j) + \frac{1}{2}\ell(z_j)\ell(1-z_j)\Bigr) \;\equiv\; \per\bigl(\widetilde{\Psi}_F(\beta)\bigr) \pmod{\pi^2 \QQ}.
+\]
+\end{itemize}
+Applying this calculation at every complex embedding $\sigma : F \hookrightarrow \CC$ shows $\ImPart \per_\sigma(\widetilde{\Psi}_F(\beta)) = D_2(\sigma(\beta))$ for all $\sigma$ (also verifiable directly by applying the alternating pairing $(x, y) \mapsto \RePart(x)\ImPart(y) - \ImPart(x)\RePart(y)$ to the vanishing wedge sum $\sum c_j (\ell(\sigma(z_j)) \wedge \ell(1-\sigma(z_j))) = 0$). Under the real mixed Hodge realization $\Ext^1_{\MTM_{\QQ}(F)}(\QQ(0), \QQ(2)) \to \bigl(\bigoplus_{\sigma : F \hookrightarrow \CC} \Ext^1_{\mathrm{MHS}_{\RR}}(\RR(0), \RR(2))\bigr)^+ \cong \bigl(\bigoplus_{\sigma} \CC/\RR(2)\bigr)^+ \cong \RR^{r_2(F)}$ (taking $F_\infty$-invariants under simultaneous complex conjugation on embeddings and coefficients, where $T^2 = -4\pi^2 \in \RR$ identifies $\CC/\RR(2) \xrightarrow{\sim} \RR$ via $z \mapsto \ImPart z$, vanishing at real embeddings and pairing conjugate complex embeddings), the map $(\ImPart \per_\sigma)_\sigma : V_2(F) \cong K_3(F)_{\QQ} \hookrightarrow \RR^{r_2(F)}$ (indexed by one embedding from each conjugate pair of non-real embeddings) coincides up to a nonzero rational scalar with the Beilinson--Borel regulator \cite[journal \S1.6, (1.6.9)--(1.6.10)]{DG05} and is therefore injective \cite{Bor77,Bor80}. Because $D_2$ vanishes identically on every Suslin five-term relation and every $S_3$-orbit relation at every complex embedding, $\widetilde{\Psi}_F$ vanishes on $R_{\mathrm{rel}}(F)$ and descends to a well-defined $\QQ$-linear map $\Psi_F : B(F)_{\QQ} \to V_2(F)$ satisfying $\per(\Psi_F(\beta)) \equiv 2\pi^2 \rho(\beta) \pmod{\pi^2 \QQ}$, compatible with field extensions and complex conjugation as uniquely detected across all embeddings. By Borel's regulator injectivity on $B(F)_{\QQ}$ \cite[Thm.~9.1]{NY99}, $\Psi_F$ is injective; since $\dim_{\QQ} B(F)_{\QQ} = r_2(F) = \dim_{\QQ} V_2(F)$, $\Psi_F$ is an isomorphism.
+\end{proof}
+
+Passing to the direct limit over all number fields $F \subset \Qbar \subset \CC$ yields the canonical isomorphism $\Psi : B(\Qbar)_{\QQ} \xrightarrow{\sim} V_2(\Qbar) := \varinjlim_F V_2(F)$ of Theorem~\ref{thm:hyperbolic}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2.6pt}
+]
+\definecolor{blueFill}{HTML}{DCE8F5}
+\definecolor{blueEdge}{HTML}{1F5C99}
+\definecolor{tealFill}{HTML}{D5ECE7}
+\definecolor{tealEdge}{HTML}{12635A}
+\definecolor{amberFill}{HTML}{FBEAD5}
+\definecolor{amberEdge}{HTML}{A64B00}
+\definecolor{purpleFill}{HTML}{EAE2F5}
+\definecolor{purpleEdge}{HTML}{5B338C}
+\definecolor{redFill}{HTML}{F5D8D8}
+\definecolor{redEdge}{HTML}{9E3434}
+\definecolor{newGreenFill}{HTML}{4FA66E}
+\definecolor{newGreenHatch}{HTML}{1D5C36}
+\definecolor{newGreenEdge}{HTML}{144728}
+
+\node[anchor=south, font=\fontsize{6.8}{7.8}\selectfont\bfseries] at (3.725, 0.10) {(a) Motivic Rogers isomorphism \& $c$-eigenspace split};
+\draw[rounded corners=3pt, draw=black!45, fill=black!1.5, line width=0.75pt] (0.00, 0.00) rectangle (7.45, -5.66);
+
+\fill[blueFill, rounded corners=2.2pt] (0.24, -0.22) rectangle (7.21, -1.26);
+\draw[blueEdge, line width=0.8pt, rounded corners=2.2pt] (0.24, -0.22) rectangle (7.21, -1.26);
+\node[align=center, text width=6.62cm, font=\fontsize{5.6}{6.8}\selectfont, text=blueEdge!90!black] at (3.725, -0.74) {%
+  \textbf{Motivic Rogers Isomorphism (Lemma 4.1):}\\[1.5pt]
+  $\Psi_L : B(L)_{\mathbb{Q}} \xrightarrow{\;\sim\;} V_2(L) = \operatorname{Prim}(\mathcal{O}(U_L))_2$, \quad $\operatorname{per}(\Psi_L(\beta)) \equiv 2\pi^2\rho(\beta) \pmod{\pi^2\mathbb{Q}}$%
+};
+
+\fill[tealFill, rounded corners=2.2pt] (0.24, -1.72) rectangle (3.58, -3.28);
+\draw[tealEdge, line width=0.85pt, rounded corners=2.2pt] (0.24, -1.72) rectangle (3.58, -3.28);
+\node[align=center, text width=3.06cm, font=\fontsize{5.4}{6.6}\selectfont, text=tealEdge!90!black] at (1.91, -2.50) {%
+  \textbf{Anti-invariant ($c = -1$)}\\[1.5pt]
+  $\beta^-(M) \in B(L)_{\mathbb{Q}}^-$\\[1pt]
+  $\operatorname{per} \equiv i\,\operatorname{vol}(M) \pmod{\pi^2\mathbb{Q}}$\\[1.5pt]
+  {\fontsize{4.9}{5.7}\selectfont\color{black!75}Always $\neq 0$ ($\operatorname{vol}(M) = D_2 > 0$)}%
+};
+
+\fill[amberFill, rounded corners=2.2pt] (3.87, -1.72) rectangle (7.21, -3.28);
+\draw[amberEdge, line width=0.85pt, rounded corners=2.2pt] (3.87, -1.72) rectangle (7.21, -3.28);
+\node[align=center, text width=3.06cm, font=\fontsize{5.4}{6.6}\selectfont, text=amberEdge!90!black] at (5.54, -2.50) {%
+  \textbf{Invariant ($c = +1$)}\\[1.5pt]
+  $\beta^+(M) \in B(L)_{\mathbb{Q}}^+$\\[1pt]
+  $\operatorname{per} \equiv -\mathrm{CS}(M) \pmod{\pi^2\mathbb{Q}}$\\[1.5pt]
+  {\fontsize{4.9}{5.7}\selectfont\color{black!75}Nonzero if $k(M) \cap \overline{k(M)} \subset \mathbb{R}$}%
+};
+
+\draw[-{Stealth[length=2.0mm,width=1.5mm]}, line width=0.85pt, tealEdge] (1.91, -1.26) -- (1.91, -1.72);
+\draw[-{Stealth[length=2.0mm,width=1.5mm]}, line width=0.85pt, amberEdge] (5.54, -1.26) -- (5.54, -1.72);
+\node[font=\fontsize{4.9}{5.6}\selectfont, text=black!65] at (3.725, -1.49) {$c$-split (Lem.\ 4.2)};
+
+\fill[newGreenFill, rounded corners=2.2pt] (0.24, -3.74) rectangle (7.21, -5.44);
+\fill[pattern=north east lines, pattern color=newGreenHatch, rounded corners=2.2pt] (0.24, -3.74) rectangle (7.21, -5.44);
+\draw[newGreenEdge, line width=0.9pt, rounded corners=2.2pt] (0.24, -3.74) rectangle (7.21, -5.44);
+\node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.6pt, inner xsep=4.0pt, inner ysep=2.6pt, align=center, font=\fontsize{5.15}{6.35}\selectfont, text=newGreenEdge!85!black] at (3.725, -4.59) {%
+  \textbf{Lemma 2.1 $\implies$ Theorem 1.2(3):}\\[1.5pt]
+  Opposite $c$-eigenspaces are $\overline{\mathbb{Q}}$-independent in $V_2(L)\otimes\overline{\mathbb{Q}}$\\[1.5pt]
+  $\implies (\operatorname{vol}(M),\mathrm{CS}(M))$ \textbf{alg.\ indep.} over $\mathcal{F}_{\mathrm{wt}\neq 2}$\\
+  whenever $\beta^+(M) \neq 0$%
+};
+
+\draw[-{Stealth[length=2.0mm,width=1.5mm]}, line width=0.85pt, newGreenEdge] (1.91, -3.28) -- (1.91, -3.74);
+\draw[-{Stealth[length=2.0mm,width=1.5mm]}, line width=0.85pt, newGreenEdge] (5.54, -3.28) -- (5.54, -3.74);
+
+\node[anchor=south, font=\fontsize{6.8}{7.8}\selectfont\bfseries] at (11.575, 0.10) {(b) Worked Galois-disjoint triad in $C_2 \times C_2 \times S_3$};
+\draw[rounded corners=3pt, draw=black!45, fill=black!1.5, line width=0.75pt] (7.75, 0.00) rectangle (15.40, -5.66);
+
+\fill[blueFill, rounded corners=2.2pt] (7.97, -0.22) rectangle (10.25, -2.32);
+\draw[blueEdge, line width=0.8pt, rounded corners=2.2pt] (7.97, -0.22) rectangle (10.25, -2.32);
+\node[align=center, text width=2.02cm, font=\fontsize{5.2}{6.4}\selectfont, text=blueEdge!90!black] at (9.11, -1.27) {%
+  \textbf{Whitehead $M_{\mathrm{Wh}}$}\\[1.5pt]
+  $k = \mathbb{Q}(i)$ (ram.\ $2$)\\[1pt]
+  $(\operatorname{sgn}, \mathbf{1}, \mathbf{1})$\\[1.5pt]
+  $\operatorname{vol} = 4G$\\[1.5pt]
+  {\fontsize{4.65}{5.45}\selectfont\color{black!75}$\beta^+{=}0$ ($\mathrm{CS}\in\pi^2\mathbb{Q}$)}%
+};
+
+\fill[purpleFill, rounded corners=2.2pt] (10.43, -0.22) rectangle (12.72, -2.32);
+\draw[purpleEdge, line width=0.8pt, rounded corners=2.2pt] (10.43, -0.22) rectangle (12.72, -2.32);
+\node[align=center, text width=2.02cm, font=\fontsize{5.1}{6.3}\selectfont, text=purpleEdge!90!black] at (11.575, -1.27) {%
+  \textbf{Figure-8 $M_{4_1}$}\\[1.5pt]
+  $k = \mathbb{Q}(\sqrt{-3})$\\
+  (ram.\ $3$)\\
+  $(\mathbf{1}, \operatorname{sgn}, \mathbf{1})$\\[1.5pt]
+  $\operatorname{vol} = \frac{3\sqrt{3}}{2}L(2,\chi_{-3})$\\[1.5pt]
+  {\fontsize{4.65}{5.45}\selectfont\color{black!75}$\beta^+{=}0$ ($\mathrm{CS}\in\pi^2\mathbb{Q}$)}%
+};
+
+\fill[amberFill, rounded corners=2.2pt] (12.90, -0.22) rectangle (15.18, -2.32);
+\draw[amberEdge, line width=0.85pt, rounded corners=2.2pt] (12.90, -0.22) rectangle (15.18, -2.32);
+\node[align=center, text width=2.02cm, font=\fontsize{5.2}{6.4}\selectfont, text=amberEdge!90!black] at (14.04, -1.27) {%
+  \textbf{Weeks $W$}\\[1.5pt]
+  $k = \mathbb{Q}(\theta)$ (ram.\ $23$)\\[1pt]
+  $(\mathbf{1}, \mathbf{1}, V_{\mathrm{std}})$\\[1.5pt]
+  $\beta^-(W) \neq 0$\\[1.5pt]
+  \textbf{$\beta^+(W) \neq 0$}%
+};
+
+\fill[redFill, rounded corners=2.2pt] (7.97, -2.54) rectangle (15.18, -3.54);
+\fill[pattern=dots, pattern color=redEdge!40, rounded corners=2.2pt] (7.97, -2.54) rectangle (15.18, -3.54);
+\draw[redEdge, line width=0.8pt, rounded corners=2.2pt] (7.97, -2.54) rectangle (15.18, -3.54);
+\node[fill=redFill, fill opacity=0.95, text opacity=1, inner xsep=3.2pt, inner ysep=1.6pt, align=center, text width=6.72cm, font=\fontsize{5.15}{6.25}\selectfont, text=redEdge!90!black] at (11.575, -3.04) {%
+  \textbf{Sharpness (Examples 4.3--4.4):} $\operatorname{vol}(M_{\mathrm{Wh}})$ and $\operatorname{vol}(M_{4_1})$ are $\overline{\mathbb{Q}}$-multiples of\\
+  weight-$2$ $L(2,\chi)$ --- showing the common-space rank in Theorem 1.2(1) is exact.%
+};
+
+\fill[newGreenFill, rounded corners=2.2pt] (7.97, -3.74) rectangle (15.18, -5.44);
+\fill[pattern=north east lines, pattern color=newGreenHatch, rounded corners=2.2pt] (7.97, -3.74) rectangle (15.18, -5.44);
+\draw[newGreenEdge, line width=0.9pt, rounded corners=2.2pt] (7.97, -3.74) rectangle (15.18, -5.44);
+\node[fill=white, fill opacity=0.96, text opacity=1, rounded corners=1.6pt, inner xsep=3.5pt, inner ysep=2.4pt, align=center, text width=6.56cm, font=\fontsize{5.1}{6.3}\selectfont, text=newGreenEdge!85!black] at (11.575, -4.59) {%
+  \textbf{Joint Independence (Example 4.5):}\\[1.5pt]
+  Distinct ramification $\{2, 3, 23\}$ (three $G_{\mathrm{tri}}$-irreps) + opposite $c$-signs\\[1.5pt]
+  $\implies \{\operatorname{vol}(M_{\mathrm{Wh}}),\,\operatorname{vol}(M_{4_1}),\,\operatorname{vol}(W),\,\mathrm{CS}(W)\}$\\
+  \textbf{alg.\ indep.} over $\mathcal{F}_{\mathrm{wt}\neq 2}$%
+};
+
+\end{tikzpicture}
+
+\caption{Mechanism of Theorem~\ref{thm:hyperbolic}. Left: complex conjugation splits the motivic Rogers isomorphism $\Psi_L : B(L)_{\QQ} \xrightarrow{\sim} V_2(L)$ into the anti-invariant volume period $i\vol(M)$ and the invariant Chern--Simons period $-\CS(M)$ modulo $\pi^2 \QQ$ (Lemma~\ref{lem:c-separation}); opposite $c$-eigenspaces force algebraic independence whenever $\beta^+(M) \neq 0$. Right: the worked Galois-disjoint triad $(M_{\mathrm{Wh}}, M_{4_1}, W)$ inside $C_2 \times C_2 \times S_3$ (Examples~\ref{ex:whitehead}--\ref{ex:weeks}), illustrating both sharpness of the common-space criterion \eqref{eq:exact-rank} and joint independence of $\{\vol(M_{\mathrm{Wh}}), \vol(M_{4_1}), \vol(W), \CS(W)\}$.}
+\label{fig:bloch-rogers}
+\end{figure}
+
+\begin{lemma}[Complex-Conjugation Separation of Volume and Chern--Simons Periods]\label{lem:c-separation}
+Let $L \subset \CC$ be a number field closed under complex conjugation $c$. For every $x \in B(L)_{\QQ}$,
+\[
+  \per\bigl(\Psi_L(x^-)\bigr) \;\equiv\; i\, D_2(x) \pmod{\pi^2 \QQ}, \qquad \per\bigl(\Psi_L(x^+)\bigr) \;\equiv\; \RePart\bigl(2\pi^2 \rho(x)\bigr) \pmod{\pi^2 \QQ}.
+\]
+In particular, for any oriented finite-volume hyperbolic $3$-manifold $M$ with $k(M) \subset L$,
+\[
+  \per\bigl(\Psi_L(\beta^-(M))\bigr) \;\equiv\; i\,\vol(M) \pmod{\pi^2 \QQ}, \qquad \per\bigl(\Psi_L(\beta^+(M))\bigr) \;\equiv\; -\CS(M) \pmod{\pi^2 \QQ}.
+\]
+\end{lemma}
+
+\begin{proof}
+Directly from Neumann--Yang's regulator formula in Step~4 of Lemma~\ref{lem:rogers} (conjugating paths and branches flips the sign of $T = 2\pi i$ in both denominators of $\frac{\log z}{T} \wedge \frac{\log(1-z)}{T}$, leaving the wedge sign unchanged, while conjugating $R(z)$), we have $\rho(c(y)) = \overline{\rho(y)}$ in $\CC/\QQ$ for every $y \in B(L)_{\QQ}$. Since $2\pi^2 \in \RR$, Lemma~\ref{lem:rogers} gives $\per(\Psi_L(c(y))) \equiv 2\pi^2 \rho(c(y)) = \overline{2\pi^2 \rho(y)} \equiv \overline{\per(\Psi_L(y))} \pmod{\pi^2 \QQ}$. Taking $y = x^- = \frac{1}{2}(x - c(x))$ gives
+\[
+  \per\bigl(\Psi_L(x^-)\bigr) \;\equiv\; \frac{1}{2}\Bigl(\per(\Psi_L(x)) - \overline{\per(\Psi_L(x))}\Bigr) \;=\; i\,\ImPart\bigl(2\pi^2 \rho(x)\bigr) \;=\; i\, D_2(x) \pmod{\pi^2 \QQ},
+\]
+and taking $y = x^+ = \frac{1}{2}(x + c(x))$ gives
+\[
+  \per\bigl(\Psi_L(x^+)\bigr) \;\equiv\; \frac{1}{2}\Bigl(\per(\Psi_L(x)) + \overline{\per(\Psi_L(x))}\Bigr) \;=\; \RePart\bigl(2\pi^2 \rho(x)\bigr) \pmod{\pi^2 \QQ}.
+\]
+Applying \eqref{eq:ny-regulator} gives the second display.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hyperbolic}]
+Put $k_0 := \Qbar(\pi) \subset \calF_{\mathrm{wt}\neq 2}$.
+
+(1) Let $\calW \subset V_2(\Qbar)^- \otimes_{\QQ} \Qbar$ be the finite set $\{\Psi(\beta^-(M_1)), \dots, \Psi(\beta^-(M_s)), v_{2, \chi_1}, \dots, v_{2, \chi_t}\}$, put $d := \dim_{\Qbar} \spanQ_{\Qbar}(\calW)$, and choose a $\Qbar$-basis $S_2 \subset \calW$ of size $d$, with corresponding numbers $Y_1, \dots, Y_d \in \{\vol(M_a), L(2, \chi_b)\}$. Choose a number field $L_0$ closed under complex conjugation containing all $k(M_a)$ and $\QQ(\zeta_{N_b})$. By Lemma~\ref{lem:c-separation} ($\per(\Psi_{L_0}(\beta^-(M_a))) \equiv i\vol(M_a) \pmod{\pi^2 \QQ}$) and Lemma~\ref{lem:galois-nonvanishing} ($\per(v_{2, \chi_b}) \equiv \tau(\overline{\chi}_b) L(2, \chi_b) \pmod{\pi^2 \Qbar}$), every element of $\{\vol(M_a), L(2, \chi_b)\}$ is a $k_0$-linear combination of $\{1, Y_1, \dots, Y_d\}$, giving $\trdeg_{\calF_{\mathrm{wt}\neq 2}} \calF_{\mathrm{wt}\neq 2}(\{\vol(M_a), L(2, \chi_b)\}) \le d$.
+
+For the reverse inequality, suppose $P(X_1, \dots, X_d) \in \calF_{\mathrm{wt}\neq 2}[X_1, \dots, X_d]$ satisfies $P(Y_1, \dots, Y_d) = 0$. Clearing denominators, the coefficients of $P$ lie in $k_0[\calA]$ for a finite set $\calA$ of named generators of $\calF_{\mathrm{wt}\neq 2}$: finitely many logarithms $\log \alpha_1, \dots, \log \alpha_p$ ($\alpha_i \in \Qbar^\times$) and finitely many higher Dirichlet $L$-values $L(k, \chi)$ ($3 \le k \le K$, $\chi \in \calC_k$). Choose a finite Galois extension $L/\QQ$ containing $L_0$, $\alpha_1, \dots, \alpha_p$, and $\QQ(\zeta_{\cond(\chi)})$ for all $\chi \in \bigcup_{k=3}^K \calC_k$. Take a $\Qbar$-basis $S_1$ of $\spanQ_{\Qbar}\{\alpha_i \otimes 1\} \subset V_1(L) \otimes_{\QQ} \Qbar$ and, for each $3 \le k \le K$, a $\Qbar$-basis $S_k$ of $\spanQ_{\Qbar}\{v_{k, \chi} : \chi \in \calC_k\} \subset V_k(L) \otimes_{\QQ} \Qbar$. Every generator in $\calA$ is a $k_0$-affine combination of the periods of $\bigcup_{k \neq 2} S_k$. Applying Lemma~\ref{lem:prim-criterion} over $L$ to $S_2$ together with $\{S_k : k \neq 2\}$ shows that $Y_1, \dots, Y_d$ are algebraically independent over $k_0(\calA)$, forcing $P \equiv 0$. Hence \eqref{eq:exact-rank} holds.
+
+(2) If $M$ is nonorientable, pass to its oriented double cover $\widetilde{M}$ (with $\vol(M) = \frac{1}{2}\vol(\widetilde{M})$), so we may assume $M$ is oriented. If $x \in B(L)_{\QQ}^-$ satisfies $D_2(x) = 0$, then Lemma~\ref{lem:c-separation} gives $\per(\Psi_L(x)) \in \pi^2 \QQ$; by Lemma~\ref{lem:prim-criterion} this forces $\Psi_L(x) = 0$, hence $x = 0$ by Lemma~\ref{lem:rogers}. Thus $D_2 : B(\Qbar)_{\QQ}^- \hookrightarrow \RR$ is injective. For every finite-volume $M$, $D_2(\beta^-(M)) = \vol(M) > 0$, so $\beta^-(M) \neq 0$, giving transcendence of $\vol(M)$ over $\calF_{\mathrm{wt}\neq 2}$ by (1). Because $D_2$ is $\QQ$-linear and injective on $B(\Qbar)_{\QQ}^-$, replacing any nonorientable $M_a$ by its oriented double cover $\widetilde{M}_a$ (with $\vol(M_a) = \frac{1}{2}\vol(\widetilde{M}_a)$) shows that the volumes $\vol(M_1), \dots, \vol(M_s)$ are $\QQ$-linearly independent if and only if the corresponding anti-invariant Bloch classes are $\QQ$-linearly independent in $B(\Qbar)_{\QQ}^-$ (equivalently $\Qbar$-linearly independent in $B(\Qbar)_{\QQ}^- \otimes_{\QQ} \Qbar$), which by (1) is equivalent to algebraic independence over $\calF_{\mathrm{wt}\neq 2}$.
+
+(3) First, if $x \in B(L)_{\QQ}$ satisfies $\rho(x) = 0$ in $\CC/\QQ$, then Lemma~\ref{lem:rogers} gives $\per(\Psi_L(x)) \equiv 2\pi^2 \rho(x) \equiv 0 \pmod{\pi^2 \QQ}$, forcing $\Psi_L(x) = 0$ by Lemma~\ref{lem:prim-criterion} and hence $x = 0$; thus $\rho : B(\Qbar)_{\QQ} \hookrightarrow \CC/\QQ$ is injective. By Lemma~\ref{lem:c-separation}, $\per(\Psi_L(\beta^+(M))) \equiv -\CS(M) \pmod{\pi^2 \QQ}$. If $\beta^+(M) = 0$, then $\CS(M) \in \pi^2 \QQ$. Conversely, if $\beta^+(M) \neq 0$, then because $\beta^+(M) \in B(L)_{\QQ}^+$ and $\beta^-(M) \in B(L)_{\QQ}^-$ lie in opposite $c$-eigenspaces and both are nonzero (Figure~\ref{fig:bloch-rogers}(a)), $S_2 := \{\Psi_L(\beta^-(M)), \Psi_L(\beta^+(M))\}$ is $\Qbar$-linearly independent in $V_2(L) \otimes_{\QQ} \Qbar$; the exact same finite-generator specialization argument as in (1) proves algebraic independence of $\vol(M)$ and $\CS(M)$ over $\calF_{\mathrm{wt}\neq 2}$ (independent of the choice of lift of $\CS(M) \in \RR/\pi^2 \ZZ$).
+
+Finally, suppose $K_0 := k(M) \cap \overline{k(M)} \subset \RR$ (which holds automatically whenever $[k(M):\QQ]$ is odd, because $K_0$ is $c$-stable so $[K_0 : K_0^c] \mid 2$, while $[K_0 : \QQ] \mid [k(M) : \QQ]$ is odd, forcing $[K_0 : K_0^c] = 1$, i.e., $K_0 \subset \RR$), and assume for contradiction that $\beta^+(M) = 0$, so $c(\beta(M)) = -\beta(M)$. Let $L$ be the Galois closure of $k(M)$ in $\CC$, $H_1 = \Gal(L/k(M))$, and $H_2 = \Gal(L/\overline{k(M)}) = c H_1 c$. Since $\beta(M) \in B(k(M))_{\QQ} = B(L)_{\QQ}^{H_1}$ (by Galois descent via $\Psi$ and $K_3$-transfer), every $\sigma \in H_2$ satisfies $\sigma(\beta(M)) = -\sigma(c(\beta(M))) = -c(\beta(M)) = \beta(M)$. Thus $\beta(M)$ is fixed by $\langle H_1, H_2 \rangle = \Gal(L/K_0)$, so $\beta(M) \in B(L)_{\QQ}^{\Gal(L/K_0)} = B(K_0)_{\QQ}$. Because $K_0 \subset \RR$, complex conjugation $c$ acts as $+\id$ on $K_0$ and hence on $B(K_0)_{\QQ}$, giving $c(\beta(M)) = +\beta(M)$ (equivalently $D_2(z) = 0$ for all $z \in \RR \setminus \{0, 1\}$). Combined with $c(\beta(M)) = -\beta(M)$, this forces $\beta(M) = 0$, contradicting $\vol(M) = D_2(\beta(M)) > 0$.
+\end{proof}
+
+We record three worked examples illustrating both the sharpness of the common-space criterion \eqref{eq:exact-rank} (volumes need not be independent of odd weight-$2$ Dirichlet $L$-values) and joint algebraic independence across distinct Galois components (Figure~\ref{fig:bloch-rogers}(b)).
+
+\begin{example}[Whitehead link complement]\label{ex:whitehead}
+The Whitehead link complement $M_{\mathrm{Wh}} = S^3 \setminus L_{\mathrm{Wh}}$ is obtained from a regular ideal octahedron subdivided into $4$ ideal tetrahedra of shape $i$, giving $\beta(M_{\mathrm{Wh}}) = 4[i] \in B(\QQ(i))$ and $\vol(M_{\mathrm{Wh}}) = 4 D_2(i) = 4 G = 4 L(2, \chi_{-4})$. Since $c([i]) = [-i] = [1/i] = -[i]$ by the $S_3$-relation, $\beta^+(M_{\mathrm{Wh}}) = 0$, so $\CS(M_{\mathrm{Wh}}) \in \pi^2 \QQ$ directly from \eqref{eq:ny-regulator}.
+\end{example}
+
+\begin{example}[Figure-eight knot complement]\label{ex:fig8}
+The figure-eight knot complement $M_{4_1} = S^3 \setminus 4_1$ is triangulated by $2$ regular ideal tetrahedra of cross-ratio $\zeta_6 = e^{i\pi/3}$, giving $\beta(M_{4_1}) = 2[\zeta_6] \in B(\QQ(\sqrt{-3}))$. By the Bloch--Wigner duplication identity $D_2(e^{2i\varphi}) = 2 D_2(e^{i\varphi}) + 2 D_2(-e^{i\varphi})$ at $\varphi = \pi/3$ ($-e^{i\pi/3} = \overline{\zeta_3}$), $D_2(\zeta_3) = 2 D_2(\zeta_6) - 2 D_2(\zeta_3)$, so $\vol(M_{4_1}) = 2 D_2(\zeta_6) = 3 D_2(\zeta_3) = \frac{3\sqrt{3}}{2}\, L(2, \chi_{-3})$. Since $c([\zeta_6]) = [\overline{\zeta_6}] = [1/\zeta_6] = -[\zeta_6]$, we have $\beta^+(M_{4_1}) = 0$ and $\CS(M_{4_1}) \in \pi^2 \QQ$ directly from \eqref{eq:ny-regulator}.
+\end{example}
+
+\begin{example}[Weeks manifold and joint independence of the triad]\label{ex:weeks}
+The Weeks manifold $W$ \cite[Example~9.3]{NY99} is a closed hyperbolic $3$-manifold with non-Galois cubic invariant trace field $k(W) = \QQ(\theta)$ ($\theta^3 - \theta + 1 = 0$, discriminant $-23$, $r_1 = r_2 = 1$), so $k(W) \cap \overline{k(W)} = \QQ \subset \RR$. By Theorem~\ref{thm:hyperbolic}(3), $\vol(W)$ and $\CS(W)$ are algebraically independent over $\calF_{\mathrm{wt}\neq 2}$. Moreover, $\QQ(i)$, $\QQ(\sqrt{-3})$, and $L_W := \QQ(\theta, \bar\theta)$ are mutually linearly disjoint Galois extensions over $\QQ$ (ramified only at the distinct primes $2$, $3$, and $23$, respectively), so $G_{\mathrm{tri}} := \Gal(\QQ(i, \sqrt{-3}, \theta, \bar\theta)/\QQ) \cong C_2 \times C_2 \times S_3$. For $L_W$ ($r_2(L_W) = 3$), Borel's regulator isomorphism gives $B(L_W)_{\QQ} \cong \sgn_{S_3} \oplus V_{\mathrm{std}}$ as an $S_3$-module, and $H := \Gal(L_W / k(W)) \cong C_2$ is generated by a transposition (acting as $-1$ on $\sgn_{S_3}$), so $(\sgn_{S_3})^H = 0$ and $\beta(W) \in B(k(W))_{\QQ} = B(L_W)_{\QQ}^H = V_{\mathrm{std}}^H$. Hence $\beta^-(M_{\mathrm{Wh}})$, $\beta^-(M_{4_1})$, and $\spanQ_{\QQ}\{\beta^-(W), \beta^+(W)\}$ lie in three pairwise distinct irreducible $G_{\mathrm{tri}}$-isotypic components---$(\sgn, \one, \one)$, $(\one, \sgn, \one)$, and $(\one, \one, V_{\mathrm{std}})$---while inside $(\one, \one, V_{\mathrm{std}})$ the nonzero vectors $\beta^-(W)$ and $\beta^+(W)$ lie in opposite $c$-eigenspaces. Therefore all four vectors are $\QQ$-linearly independent, and $\{\vol(M_{\mathrm{Wh}}), \vol(M_{4_1}), \vol(W), \CS(W)\}$ is algebraically independent over $\calF_{\mathrm{wt}\neq 2}$.
+\end{example}
+
+\section{Alternating and Cyclotomic Multiple Zeta Values}\label{sec:cmzv}
+
+Recall the level-$N$ CMZVs \eqref{eq:cmzv-def} and their $\QQ$-algebra $\calZ_N = \sum_{w \ge 0} \calZ_{N, w} \subset \CC$. Observe that for $N = 2$, $(2\pi i)^2 = -24 \zeta\binom{2}{1} \in \calZ_{2, 2}$, while for every $N \ge 3$,
+\[
+  \zeta\!\binom{1}{\zeta_N} - \zeta\!\binom{1}{\zeta_N^{-1}} \;=\; -\log(1 - \zeta_N) + \log(1 - \zeta_N^{-1}) \;=\; \pi i\Bigl(1 - \frac{2}{N}\Bigr)
+\]
+with $1 - \frac{2}{N} \in \QQ^\times$, so $2\pi i \in \calZ_{N, 1}$ (and for $N = 6$, even $\zeta\binom{1}{\zeta_6} = -\log(1 - \zeta_6) = \frac{i\pi}{3}$ yields $2\pi i = 6 \zeta\binom{1}{\zeta_6}$).
+
+Let $\MT'_N \subseteq \MT(\calO_N[1/N]) \subseteq \MTM_{\QQ}(\QQ(\zeta_N))$ be the full Tannakian subcategory generated by $\QQ(1)$ and the motivic unipotent fundamental groupoid $\pi_1^{\mot}(\PP^1 \setminus \{0, \mu_N, \infty\}; \vec{1}_0, -\vec{1}_1)$ \cite[\S5]{DG05}, \cite{Del10}, \cite[\S2]{Gla16}, with motivic Galois group $G_{\MT'_N} = \Gm \ltimes U_N$, and let $\calH_N = \bigoplus_{w \ge 0} \calH_{N, w}$ be the weight-graded $\QQ$-algebra of motivic CMZVs of level $N$, generated by the motivic coefficients $\zeta^{\mfm}\binom{x_1,\dots,x_p}{\epsilon_1,\dots,\epsilon_p}$ inside the rational comparison ring $\calO(\Isom^\otimes(\omega_B, \omega)|_{\MT'_N})$. Crucially, these motivic coefficients lie in $\calO(\Isom^\otimes(\omega_B, \omega)|_{\MT'_N})$ over $\QQ$ itself (not merely over $\QQ(\zeta_N)$), because the generating logarithmic $1$-forms $dt/t$ and $dt/(t - \epsilon)$ ($\epsilon \in \mu_N$) are residue-normalized and therefore belong to the canonical $\QQ$-rational graded fiber $\omega$ \cite[\S\S3.13, 5.16--5.17]{DG05}, \cite[\S2]{Gla16}. Separately from the full ramified level-$6$ category $\MT'_6$, we write $N = 6_{\unr}$ (denoted `6' in \cite{Gla16}) for the unramified category $\MT_{6_{\unr}} := \MT(\calO_6)$ over $\calO_6 = \calO_3$ (with unipotent radical $U_{6_{\unr}}$), with motivic and numerical period subalgebras $\calH_{6_{\unr}} \subset \calH_3 \cap \calH_6$ and $\calZ_{6_{\unr}} \subset \calZ_3 \cap \calZ_6$ generated by unramified primitive $6$th-root iterated integrals \cite[\S7]{Del10}, \cite[(1.4) \& Cor.~1.1]{Gla16}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth,
+  every node/.style={inner sep=2pt}
+]
+\definecolor{blueFill}{HTML}{DCE8F5}
+\definecolor{blueEdge}{HTML}{1F5C99}
+\definecolor{tealFill}{HTML}{D5ECE7}
+\definecolor{tealEdge}{HTML}{12635A}
+\definecolor{purpleFill}{HTML}{EAE2F5}
+\definecolor{purpleEdge}{HTML}{5B338C}
+\definecolor{amberFill}{HTML}{FBEAD5}
+\definecolor{amberEdge}{HTML}{A64B00}
+\definecolor{slateFill}{HTML}{F1F4F8}
+\definecolor{slateEdge}{HTML}{4A5868}
+\definecolor{newGreenFill}{HTML}{4FA66E}
+\definecolor{newGreenHatch}{HTML}{1D5C36}
+\definecolor{newGreenEdge}{HTML}{144728}
+\definecolor{softGreenFill}{HTML}{D6EFE0}
+
+\node[anchor=south, font=\fontsize{6.6}{7.6}\selectfont\bfseries] at (4.175, 0.10) {(a) Faithfully flat Tannakian pullback \& exact dimensions};
+\draw[rounded corners=3pt, draw=black!45, fill=black!1.5, line width=0.75pt] (0.00, 0.00) rectangle (8.35, -5.66);
+
+\fill[blueFill, rounded corners=2.2pt] (0.22, -0.22) rectangle (8.13, -1.62);
+\draw[blueEdge, line width=0.8pt, rounded corners=2.2pt] (0.22, -0.22) rectangle (8.13, -1.62);
+\node[align=center, font=\fontsize{5.0}{6.1}\selectfont, text=blueEdge!90!black] at (4.175, -0.92) {%
+  $\mathcal{H}_N \hookrightarrow \mathcal{O}(\operatorname{Isom}^\otimes(\omega_B,\omega)|_{\operatorname{MT}'_N}) \hookrightarrow \mathcal{O}(\operatorname{Isom}^\otimes(\omega_B,\omega)|_{\operatorname{MTM}_{\mathbb{Q}}(\mathbb{Q}(\zeta_N))})$\\[2pt]
+  $\xrightarrow{\;\operatorname{per}\;} \mathbb{C}$ \quad{\fontsize{4.9}{5.9}\selectfont\color{black!80}([DM82, Prop.\ 2.21] faithful flatness + [Goe26a, Thm.\ 1.1])}\\[2.5pt]
+  {\fontsize{5.15}{6.1}\selectfont\color{newGreenEdge}\textbf{$\implies E \otimes_{\mathbb{Q}} \mathcal{H}_N \xrightarrow{\;\sim\;} E \cdot \mathcal{Z}_N$ \;for all $N \ge 1$ ($E \in \{\mathbb{Q}, \overline{\mathbb{Q}}\}$)}}%
+};
+
+\fill[softGreenFill, rounded corners=2.2pt] (0.22, -1.94) rectangle (2.74, -3.82);
+\draw[newGreenEdge, line width=0.85pt, rounded corners=2.2pt] (0.22, -1.94) rectangle (2.74, -3.82);
+\node[align=center, text width=2.26cm, font=\fontsize{5.5}{6.6}\selectfont, text=newGreenEdge!90!black] at (1.48, -2.88) {%
+  \textbf{$N = 2$ \& $6_{\mathrm{unr}}$}\\[2pt]
+  $d_w = F_{w+1}$\\[3pt]
+  $\dfrac{1}{1 - t - t^2}$\\[3pt]
+  {\fontsize{4.85}{5.6}\selectfont\color{black!75}$1, 1, 2, 3, 5, 8, \dots$}%
+};
+
+\fill[tealFill, rounded corners=2.2pt] (2.92, -1.94) rectangle (5.43, -3.82);
+\draw[tealEdge, line width=0.85pt, rounded corners=2.2pt] (2.92, -1.94) rectangle (5.43, -3.82);
+\node[align=center, text width=2.26cm, font=\fontsize{5.5}{6.6}\selectfont, text=tealEdge!90!black] at (4.175, -2.88) {%
+  \textbf{$N = 3$ \& $N = 4$}\\[2pt]
+  $d_w = 2^w$\\[3pt]
+  $\dfrac{1}{1 - 2t}$\\[3pt]
+  {\fontsize{4.85}{5.6}\selectfont\color{black!75}$1, 2, 4, 8, 16, 32, \dots$}%
+};
+
+\fill[purpleFill, rounded corners=2.2pt] (5.61, -1.94) rectangle (8.13, -3.82);
+\draw[purpleEdge, line width=0.85pt, rounded corners=2.2pt] (5.61, -1.94) rectangle (8.13, -3.82);
+\node[align=center, text width=2.26cm, font=\fontsize{5.5}{6.6}\selectfont, text=purpleEdge!90!black] at (6.87, -2.88) {%
+  \textbf{$N = 8$}\\[2pt]
+  $d_w = 3^w$\\[3pt]
+  $\dfrac{1}{1 - 3t}$\\[3pt]
+  {\fontsize{4.85}{5.6}\selectfont\color{black!75}$1, 3, 9, 27, 81, \dots$}%
+};
+
+\draw[-{Stealth[length=1.9mm,width=1.4mm]}, line width=0.8pt, black!60] (1.48, -1.62) -- (1.48, -1.94);
+\draw[-{Stealth[length=1.9mm,width=1.4mm]}, line width=0.8pt, black!60] (4.175, -1.62) -- (4.175, -1.94);
+\draw[-{Stealth[length=1.9mm,width=1.4mm]}, line width=0.8pt, black!60] (6.87, -1.62) -- (6.87, -1.94);
+
+\fill[slateFill, rounded corners=2.2pt] (0.22, -4.08) rectangle (8.13, -5.42);
+\draw[slateEdge, line width=0.75pt, rounded corners=2.2pt] (0.22, -4.08) rectangle (8.13, -5.42);
+\node[align=left, text width=7.55cm, font=\fontsize{5.25}{6.45}\selectfont, text=black!85] at (4.175, -4.75) {%
+  \raggedright\textbf{Scope Calibration (Thm.\ 1.3(2) \& Rem.\ 5.1):} Broadhurst's weight-graded Euler-sum ($N=2$) \& Deligne--Glanois bases [Bro96a, Del10, Gla16] transfer over both $\mathbb{Q}$ and $\overline{\mathbb{Q}}$; bi-graded depth ($N=1,2$) \& non-Deligne dimensions remain open.%
+};
+
+\node[anchor=south, font=\fontsize{6.6}{7.6}\selectfont\bfseries] at (12.025, 0.10) {(b) Motivic Galois inclusions \& descents [Gla16]};
+\draw[rounded corners=3pt, draw=black!45, fill=black!1.5, line width=0.75pt] (8.65, 0.00) rectangle (15.40, -5.66);
+
+\node[anchor=north, font=\fontsize{4.75}{5.5}\selectfont, text=black!65] at (12.025, -0.10) {Arrows $\to$: inclusions $\mathcal{H}' \hookrightarrow \mathcal{H}_N$ (descents run downward)};
+
+\node[draw=purpleEdge, fill=purpleFill, rounded corners=2pt, line width=0.8pt, minimum width=1.95cm, minimum height=0.52cm, font=\fontsize{5.5}{6.3}\selectfont, text=purpleEdge!90!black] (n8) at (9.95, -0.76) {$\mathcal{H}_8$ ($3^w$)};
+\node[draw=tealEdge, fill=tealFill, rounded corners=2pt, line width=0.8pt, minimum width=1.95cm, minimum height=0.52cm, font=\fontsize{5.5}{6.3}\selectfont, text=tealEdge!90!black] (n4) at (9.95, -1.66) {$\mathcal{H}_4$ ($2^w$)};
+\node[draw=newGreenEdge, fill=softGreenFill, rounded corners=2pt, line width=0.8pt, minimum width=1.95cm, minimum height=0.52cm, font=\fontsize{5.5}{6.3}\selectfont, text=newGreenEdge!90!black] (n2) at (9.95, -2.56) {$\mathcal{H}_2$ ($F_{w+1}$)};
+
+\node[draw=tealEdge, fill=tealFill, rounded corners=2pt, line width=0.8pt, minimum width=2.05cm, minimum height=0.52cm, font=\fontsize{5.5}{6.3}\selectfont, text=tealEdge!90!black] (n3) at (13.30, -0.98) {$\mathcal{H}_3$ ($2^w$)};
+\node[draw=newGreenEdge, fill=softGreenFill, rounded corners=2pt, line width=0.8pt, minimum width=1.80cm, minimum height=0.52cm, font=\fontsize{5.6}{6.4}\selectfont, text=newGreenEdge!90!black] (n6u) at (12.24, -2.20) {$\mathcal{H}_{6,\mathrm{unr}}$ ($F_{w+1}$)};
+\node[draw=blueEdge, fill=blueFill, rounded corners=2pt, line width=0.8pt, minimum width=1.74cm, minimum height=0.52cm, font=\fontsize{5.35}{6.1}\selectfont, text=blueEdge!90!black] (n3z) at (14.28, -2.20) {$\mathcal{H}(\mathbb{Z}[1/3])$};
+
+\node[draw=amberEdge, fill=amberFill, rounded corners=2pt, line width=0.85pt, minimum width=2.45cm, minimum height=0.54cm, font=\fontsize{5.55}{6.4}\selectfont\bfseries, text=amberEdge!90!black] (n1) at (12.025, -3.48) {$\mathcal{H}_1 = \mathcal{H}(\mathbb{Z})$};
+
+\draw[-{Stealth[length=1.8mm,width=1.35mm]}, line width=0.8pt, black!75] (n4) -- (n8);
+\draw[-{Stealth[length=1.8mm,width=1.35mm]}, line width=0.8pt, black!75] (n2) -- (n4);
+\draw[-{Stealth[length=1.8mm,width=1.35mm]}, line width=0.8pt, black!75] (n1.north west) -- (n2.south);
+\draw[-{Stealth[length=1.8mm,width=1.35mm]}, line width=0.8pt, black!75] (n1.north) -- (n6u.south);
+\draw[-{Stealth[length=1.8mm,width=1.35mm]}, line width=0.8pt, black!75] (n1.north east) -- (n3z.south);
+\draw[-{Stealth[length=1.8mm,width=1.35mm]}, line width=0.8pt, black!75] (n6u.north) -- ($(n3.south)+(-0.36,0)$);
+\draw[-{Stealth[length=1.8mm,width=1.35mm]}, line width=0.8pt, black!75] (n3z.north) -- ($(n3.south)+(0.36,0)$);
+
+\fill[amberFill!70, rounded corners=2.2pt] (8.87, -4.08) rectangle (15.18, -5.42);
+\draw[amberEdge, line width=0.75pt, rounded corners=2.2pt] (8.87, -4.08) rectangle (15.18, -5.42);
+\node[align=left, text width=5.95cm, font=\fontsize{5.1}{6.35}\selectfont, text=amberEdge!90!black] at (12.025, -4.75) {%
+  \raggedright\textbf{Tate-Ideal Lift Caveat (Thm.\ 1.3(3)):} Adjust lifts by ambient $(2\pi i)^{\mathfrak{m}}$ terms inside $\mathcal{H}'$:\\
+  e.g.\ $\operatorname{Li}_1(i) = -\tfrac{1}{2}\log 2 + \tfrac{i\pi}{4}$ ($4 \to 2$);\\
+  $\zeta^{\mathfrak{m}}(3) + ((2\pi i)^{\mathfrak{m}})^2\log^{\mathfrak{m}} 2$ ($2 \to 1$).%
+};
+
+\end{tikzpicture}
+
+\caption{Structure of Theorem~\ref{thm:cmzv}. Left: faithfully flat Tannakian restriction \cite{DM82} embeds $\calH_N$ into the rational comparison ring of $\MTM_{\QQ}(\QQ(\zeta_N))$, where \cite[Theorem 1.1]{Goe26a} yields injectivity of $\per$ for every $N \ge 1$ and transfers the exact weight-$w$ dimensions ($F_{w+1}, 2^w, 3^w$) of Deligne--Glanois to numerical CMZVs over $\QQ$ and $\Qbar$. Right: motivic Galois descent inclusions $\calH' \hookrightarrow \calH_N$ from \cite{Gla16} (noting $\calO_6 = \calO_3$, so $\calH_{6_{\unr}} \subset \calH_3 \cap \calH_6$), with the Tate-ideal lift caveat for descending bases cleanly inside $\calH'$.}
+\label{fig:cmzv}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cmzv}]
+(1) Because $\MT'_N \subseteq \MTM_{\QQ}(\QQ(\zeta_N))$ (and $\MT_{6_{\unr}} \subseteq \MTM_{\QQ}(\QQ(\zeta_6))$) is a full Tannakian subcategory closed under subquotients, the restriction homomorphism on motivic Galois groups $G_{\QQ(\zeta_N)} \twoheadrightarrow G_{\MT'_N}$ is faithfully flat \cite[Prop.~2.21(a)]{DM82}; since both comparison torsors are trivial over $\CC$ (indeed over $\QQ$), the induced morphism on rational comparison torsors $\Isom^\otimes(\omega_B, \omega)|_{\MTM_{\QQ}(\QQ(\zeta_N))} \twoheadrightarrow \Isom^\otimes(\omega_B, \omega)|_{\MT'_N}$ is faithfully flat as well. Pullback on coordinate rings therefore induces an injective $\QQ$-algebra homomorphism (Figure~\ref{fig:cmzv}(a))
+\[
+  \calH_N \;\hookrightarrow\; \calO\bigl(\Isom^\otimes(\omega_B, \omega)|_{\MT'_N}\bigr) \;\hookrightarrow\; \calO\bigl(\Isom^\otimes(\omega_B, \omega)|_{\MTM_{\QQ}(\QQ(\zeta_N))}\bigr).
+\]
+Tensoring with $E \in \{\QQ, \Qbar\}$ (flat over $\QQ$), identifying $\Qbar \otimes_{\QQ} \calO(\Isom^\otimes(\omega_B, \omega)|_{\MTM_{\QQ}(\QQ(\zeta_N))}) \cong \Qbar[\calT_{\QQ(\zeta_N)}]$ via the canonical isomorphism $\omega_{\dR, \Qbar} \cong \omega \otimes_{\QQ} \Qbar$ of \cite[Prop.~2.10]{DG05}, and composing with $\per_{\QQ(\zeta_N)} : \Qbar[\calT_{\QQ(\zeta_N)}] \hookrightarrow \CC$, which is injective by \cite[Theorem 1.1]{Goe26a}, shows that $\per : E \otimes_{\QQ} \calH_N \to \CC$ is injective (and identically for $\calH_{6_{\unr}}$). Since the motivic CMZVs in $\calH_N$ contain $((2\pi i)^{\mfm})^2$ for $N = 2$ and $(2\pi i)^{\mfm}$ for $N \ge 3$ (by the motivic counterparts of the identities above \cite{Del10,Gla16}), $\per(\calH_N) = \calZ_N$ by definition (and $E \cdot \calZ_N = \per(E \otimes_{\QQ} \calH_N)$), so $\per : E \otimes_{\QQ} \calH_N \xrightarrow{\sim} E \cdot \calZ_N$ is an isomorphism of $E$-algebras. Because $\calH_N = \bigoplus_{w \ge 0} \calH_{N, w}$ is weight-graded over $\QQ$, its image $E \cdot \calZ_N$ inherits the exact same weight grading and graded dimensions over both $\QQ$ and $\Qbar$.
+
+(2)--(3) For each $N \in \{2, 3, 4, 8\}$ (where $\MT'_N = \MT(\calO_N[1/N])$) and for the unramified category $\MT_{6_{\unr}} = \MT(\calO_6)$, Deligne \cite[Thm.~6.1 \& \S7]{Del10} and Glanois \cite[Lem.~2.1, Thm.~4.3, Cor.~1.1 \& Cor.~1.2]{Gla16} prove on the motivic side that the motivic family $B^{N, \mfm}$ is a $\QQ$-basis of $\calH_N$ (resp.\ $\calH_{6_{\unr}}$) in every weight $w$, with graded dimensions satisfying the exact recurrences and Hilbert series of Table~\ref{tab:deligne-bases}. Explicitly, from $e_m(N) := \dim_{\QQ} \Ext^1_{\MT'_N}(\QQ(0), \QQ(m))$ (resp.\ $\MT_{6_{\unr}}$) we have $e_m(2) = \one_{m \text{ odd}}$, $e_m(3) = e_m(4) = 1$ ($m \ge 1$), $e_m(6_{\unr}) = \one_{m \ge 2}$, and $e_m(8) = 2$ ($m \ge 1$), giving $\calO(U_N)$ Hilbert series $\frac{1-t^2}{1-t-t^2}$ ($N = 2$), $\frac{1-t}{1-2t}$ ($N \in \{3, 4\}$), $\frac{1-t}{1-t-t^2}$ ($N = 6_{\unr}$), and $\frac{1-t}{1-3t}$ ($N = 8$), and multiplying by $\frac{1}{1-t^2}$ for $N = 2$ and $\frac{1}{1-t}$ for $N > 2$ \cite[Lem.~2.1 \& p.~8]{Gla16}.
+
+By the isomorphism $\per : E \otimes_{\QQ} \calH_N \xrightarrow{\sim} E \cdot \calZ_N$ of part (1), the numerical image $B^N = \per(B^{N, \mfm})$ is an $E$-basis of $E \cdot \calZ_N$ in every weight $w$, and the restriction of $\per$ to any descended motivic subalgebra $\calH' \hookrightarrow \calH_N$ carries every $\QQ$-basis of $\calH'$ (with its exact Tate terms inside $\calH_N$) to an exact $E$-basis of $E \cdot \per(\calH')$. We note the lift precision required when transferring bases from the unipotent quotient (taken modulo $((2\pi i)^{\mfm})^2$ for $N \in \{1, 2\}$, where every CMZV is real, and modulo $(2\pi i)^{\mfm}$ for $N \ge 3$): one must adjust ambient representatives by an element of the ambient Tate ideal so that the lift lies inside $\calH'$ rather than relying on real projection alone. For instance, in weight $1$ for $4 \to 2$, $\Li_1(i) = -\frac{1}{2}\log 2 + \frac{i\pi}{4}$ lies outside $\calZ_{2, 1} = \QQ \log 2$ until $T/8$ is subtracted; and in weight $3$ for $2 \to 1$, $\zeta^{\mfm}(3) + ((2\pi i)^{\mfm})^2 \log^{\mfm} 2$ has real period and the same level-$2$ unipotent image as $\zeta^{\mfm}(3)$, yet its period lies outside $\calZ_{1, 3} = \QQ \zeta(3)$ by Theorem~\ref{thm:dirichlet}.
+\end{proof}
+
+\begin{remark}[Scope calibration]\label{rem:scope}
+Two structural boundaries remain open on the motivic side:
+\begin{enumerate}
+\item Outside the six resolved categories---level $N = 1$ over $\ZZ$ \cite{Bro12} together with the five Deligne levels ($N \in \{2, 3, 4, 8\}$ over $\calO_N[1/N]$ and $N = 6_{\unr}$ over $\calO_6$) \cite{Del10,Gla16}---in particular for full ramified $N = 6$ over $\calO_6[1/6]$ and all $N \notin \{1, 2, 3, 4, 6, 8\}$, the inclusion $\MT'_N \subseteq \MT(\calO_N[1/N])$ is already known to be strict for primes $N \ge 5$ (via dihedral Lie algebra relations \cite{Gon01,Del10}), and determining $\dim_{\QQ} \calH_{N, w}$ explicitly and characterizing the exact subcategory $\MT'_N$ remain open in general. Theorem~\ref{thm:cmzv}(1) establishes exact equality $\dim_E(E \cdot \calZ_{N, w}) = \dim_{\QQ} \calH_{N, w}$ for every $N \ge 1$ without asserting equality with the full upper bound of $\MT(\calO_N[1/N])$ outside those six categories.
+\item The \emph{bi-graded} (weight and depth) conjectures---both Broadhurst--Kreimer for $N = 1$ \cite{Bro96b,BK97} and the depth refinement of Broadhurst's Euler-sum enumeration for $N = 2$ \cite{Bro96a}---are not addressed here; Theorem~\ref{thm:cmzv}(2) resolves Broadhurst's \emph{weight-graded} Euler-sum Fibonacci conjecture ($d_w^2 = F_{w+1}$) \cite{Bro96a} for alternating MZVs ($N = 2$) together with all Deligne--Glanois weight-graded bases and dimensions for $N \in \{2, 3, 4, 6_{\unr}, 8\}$.
+\end{enumerate}
+\end{remark}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorems~\ref{thm:dirichlet}--\ref{thm:cmzv} convert Grothendieck's period conjecture for $\MTM_{\QQ}(F)$ \cite{Goe26a} into qualitative transcendence and exact algebraic independence theorems across Dirichlet $L$-values, hyperbolic $3$-manifold invariants, and cyclotomic multiple zeta values. Three natural open questions remain beyond the qualitative methods of this paper.
+
+\begin{question}[Effective transcendence measures for $G$ and $L(k, \chi)$]
+Theorem~\ref{thm:dirichlet} proves that $G = L(2, \chi_{-4})$ is transcendental and algebraically independent of $\pi$, $\log p$, and all other non-critical $L(k, \chi)$, but yields no explicit lower bound on $|P(G)|$ for $P \in \ZZ[X] \setminus \{0\}$ of degree $d$ and height $H$ (nor on the irrationality exponent $\mu(G)$). Can the period orbit bound underlying \cite{Goe26a} be made effective to produce explicit transcendence measures for $G$ and non-critical Dirichlet $L$-values?
+\end{question}
+
+\begin{question}[Bi-graded depth conjectures and non-Deligne cyclotomic levels]
+For level $N = 1$, what is the exact motivic depth filtration on $\calH_1$ predicted by the bi-graded Broadhurst--Kreimer conjecture \cite{BK97}? And for non-Deligne cyclotomic levels such as prime levels $N \ge 5$ (where $\MT'_N \subsetneq \MT(\calO_N[1/N])$ \cite{Gon01,Del10}) or full ramified $N = 6$, can one determine $\dim_{\QQ} \calH_{N, w}$ and characterize $\MT'_N$ explicitly (where Theorem~\ref{thm:cmzv}(1) already transfers any motivic basis to numerical CMZVs)?
+\end{question}
+
+\begin{question}[Bloch-group relations across invariant trace fields]
+By Theorem~\ref{thm:hyperbolic}(2), any nontrivial polynomial relation over $\calF_{\mathrm{wt}\neq 2}$ among hyperbolic $3$-manifold volumes $\vol(M_1), \dots, \vol(M_s)$ must arise from a $\QQ$-linear relation among their anti-invariant Bloch classes $\beta^-(M_1), \dots, \beta^-(M_s) \in B(\Qbar)_{\QQ}^-$. Because $\dim_{\QQ} B(K)_{\QQ} = r_2(K)$ is finite for every number field $K$, any collection of more than $r_2(K)$ manifolds sharing invariant trace field $K$ automatically satisfies a $\QQ$-linear volume relation (while \cite[Example~9.3 \& \S9]{NY99} also records apparent numerical volume ratios among non-commensurable manifolds with distinct trace fields). Beyond dimension bounds for shared trace fields and known scissor-congruence or covering constructions, can one classify the geometric mechanisms producing nontrivial $\QQ$-linear relations among Bloch invariants of non-commensurable hyperbolic $3$-manifolds?
+\end{question}
+
+\section*{Acknowledgments}
+
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+{\raggedright
+\begin{thebibliography}{OAI-Mon}
+\setlength{\itemsep}{4pt}
+\interlinepenalty=10000
+
+\bibitem[Bor77]{Bor77}
+A.~Borel, \emph{Cohomologie de $\mathrm{SL}_n$ et valeurs de fonctions z\^eta aux points entiers}, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.~(4) \textbf{4} (1977), no.~4, 613--636.
+
+\bibitem[Bor80]{Bor80}
+A.~Borel, \emph{Errata: ``Cohomologie de $\mathrm{SL}_n$ et valeurs de fonctions z\^eta aux points entiers''}, Ann.\ Scuola Norm.\ Sup.\ Pisa Cl.\ Sci.~(4) \textbf{7} (1980), no.~2, 373.
+
+\bibitem[Bro96a]{Bro96a}
+D.~J.~Broadhurst, \emph{On the enumeration of irreducible $k$-fold Euler sums and their roles in knot theory and field theory}, preprint, \texttt{arXiv:hep-th/9604128v1}, April 1996.
+
+\bibitem[Bro96b]{Bro96b}
+D.~J.~Broadhurst, \emph{Conjectured enumeration of irreducible Multiple Zeta Values, from knots and Feynman diagrams}, preprint, \texttt{arXiv:hep-th/9612012v1}, December 1996.
+
+\bibitem[BK97]{BK97}
+D.~J.~Broadhurst and D.~Kreimer, \emph{Association of multiple zeta values with positive knots via Feynman diagrams up to $9$ loops}, Phys.\ Lett.\ B \textbf{393} (1997), no.~3--4, 403--412.
+
+\bibitem[Bro12]{Bro12}
+F.~Brown, \emph{Mixed Tate motives over $\ZZ$}, Ann.\ of Math.~(2) \textbf{175} (2012), no.~2, 949--976 (\texttt{arXiv:1102.1312v1}).
+
+\bibitem[Cat65]{Cat65}
+E.~Catalan, \emph{M\'emoire sur la transformation des s\'eries et sur quelques int\'egrales d\'efinies}, M\'em.\ Couronn\'es et Autres M\'em.\ Savants \'Etrangers Acad.\ Roy.\ Belgique \textbf{33} (1865), 1--50.
+
+\bibitem[CMRR]{CMRR}
+S.~Charlton, A.~Matveiakin, D.~Radchenko, and D.~Rudenko, \emph{The Hopf algebra of formal multiple polylogarithms}, preprint, \texttt{arXiv:2411.15071v2}, 2025.
+
+\bibitem[Del10]{Del10}
+P.~Deligne, \emph{Le groupe fondamental unipotent motivique de $\Gm - \mu_N$, pour $N = 2, 3, 4, 6$ ou $8$}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{112} (2010), 101--141.
+
+\bibitem[DG05]{DG05}
+P.~Deligne and A.~B.~Goncharov, \emph{Groupes fondamentaux motiviques de Tate mixte}, Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.~(4) \textbf{38} (2005), no.~1, 1--56 (numbering follows \texttt{arXiv:math/0302267v2} unless marked journal).
+
+\bibitem[DM82]{DM82}
+P.~Deligne and J.~S.~Milne, \emph{Tannakian categories}, in \emph{Hodge Cycles, Motives, and Shimura Varieties}, Lecture Notes in Math.\ \textbf{900}, Springer, Berlin, 1982, pp.~101--228.
+
+\bibitem[Gla16]{Gla16}
+C.~Glanois, \emph{Motivic unipotent fundamental groupoid of $\Gm \setminus \mu_N$ for $N = 2, 3, 4, 6, 8$ and Galois descents}, J.\ Number Theory \textbf{160} (2016), 334--384 (numbering follows \texttt{arXiv:1411.4947v2}).
+
+\bibitem[Goe26a]{Goe26a}
+D.~Goel, \emph{Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field}, preprint, December 2026, \texttt{hexagon:2612.01575}, \url{https://doi.org/10.5281/zenodo.25141986}
+
+\bibitem[Gon01]{Gon01}
+A.~B.~Goncharov, \emph{The dihedral Lie algebras and Galois symmetries of $\pi_1^{(l)}(\PP^1 - (\{0, \infty\} \cup \mu_N))$}, Duke Math.\ J.\ \textbf{110} (2001), no.~3, 397--487.
+
+\bibitem[Gon05]{Gon05}
+A.~B.~Goncharov, \emph{Galois symmetries of fundamental groupoids and noncommutative geometry}, Duke Math.\ J.\ \textbf{128} (2005), no.~2, 209--284.
+
+\bibitem[Gon19]{Gon19}
+A.~B.~Goncharov, \emph{Motivic fundamental group of $\Gm - \mu_N$ and modular manifolds}, preprint, \texttt{arXiv:1910.10321v1}, 2019.
+
+\bibitem[KRS26a]{KRS26a}
+A.~Kupers, D.~Rudenko, and I.~Sierra, \emph{The Goncharov Lie coalgebra of a field}, preprint, \texttt{arXiv:2606.23863v1}, June 2026.
+
+\bibitem[KRS26b]{KRS26b}
+A.~Kupers, D.~Rudenko, and I.~Sierra, \emph{Mixed Tate motives over number fields}, preprint, \texttt{arXiv:2608.26392v1}, August 2026.
+
+\bibitem[Lan66]{Lan66}
+S.~Lang, \emph{Introduction to Transcendental Numbers}, Addison-Wesley, Reading, MA, 1966.
+
+\bibitem[NY95]{NY95}
+W.~D.~Neumann and J.~Yang, \emph{Rationality problems for $K$-theory and Chern--Simons invariants of hyperbolic $3$-manifolds}, Enseign.\ Math.~(2) \textbf{41} (1995), 281--296.
+
+\bibitem[NY99]{NY99}
+W.~D.~Neumann and J.~Yang, \emph{Bloch invariants of hyperbolic $3$-manifolds}, Duke Math.\ J.\ \textbf{96} (1999), no.~1, 29--59 (pagination follows \texttt{arXiv:math/9712224v1}).
+
+\bibitem[OAI-Cat]{OAI-Cat}
+OpenAI, \emph{Catalan's constant is irrational}, preprint, September 24, 2026,\\* \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Catalans-constant-is-irrational-September-24-2026/paper.pdf}
+
+\bibitem[OAI-Mon]{OAI-Mon}
+OpenAI, \emph{Monodromy and algebraic relations among periods}, preprint, December 2026,\\* \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}
+
+\bibitem[OAI-OZ]{OAI-OZ}
+OpenAI, \emph{Algebraic independence of odd zeta values}, preprint, December 2026,\\* \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf}
+
+\bibitem[OAI-Sch]{OAI-Sch}
+OpenAI, \emph{Schanuel's conjecture}, preprint, December 2026,\\* \url{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}
+
+\bibitem[Ram89]{Ram89}
+D.~Ramakrishnan, \emph{Regulators, algebraic cycles, and values of $L$-functions}, Contemp.\ Math.\ \textbf{83} (1989), 183--310.
+
+\bibitem[RZ03]{RZ03}
+T.~Rivoal and W.~Zudilin, \emph{Diophantine properties of numbers related to Catalan's constant}, Math.\ Ann.\ \textbf{326} (2003), no.~4, 705--721.
+
+\bibitem[Sus90]{Sus90}
+A.~A.~Suslin, \emph{$K_3$ of a field, and the Bloch group}, Trudy Mat.\ Inst.\ Steklov.\ \textbf{183} (1990), 180--199; English transl.\ in Proc.\ Steklov Inst.\ Math.\ 1991, no.~4, 217--239.
+
+\end{thebibliography}
+}
+
+\end{document}
