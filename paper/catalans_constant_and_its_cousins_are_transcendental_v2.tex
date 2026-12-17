@@ -78,6 +78,7 @@
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\mfm}{\mathfrak{m}}
 \newcommand{\mfu}{\mathfrak{u}}
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
 
 \title[Catalan's Constant and Its Cousins Are Transcendental]{Catalan's Constant and Its Cousins Are Transcendental}
 \author{Dave Goel}
@@ -90,13 +91,19 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 12, 2026. This version: December 13, 2026.
+\footnotesize $\vphantom{1}$First version: December 12, 2026.\footnotemark[1]\quad This version: December 17, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Building on Grothendieck's period conjecture for rational mixed Tate motives over every number field---established in our companion preprint using recent motivic universality, period orbit bound, and \'etale realization preprints---we deduce three transcendence theorems beyond classical conditional expectations. First, Catalan's constant $G = L(2, \chi_{-4})$ is transcendental, and $\pi$, all prime logarithms, and all non-critical primitive Dirichlet $L$-values are jointly algebraically independent over $\Qbar$, including non-real conjugate pairs. Second, via an explicit motivic Rogers dilogarithm isomorphism from $B(F)_{\QQ}$ to weight-$2$ primitives, every finite-volume hyperbolic $3$-manifold has transcendental volume with an exact rank formula in $B(\Qbar)_{\QQ}^- \otimes \Qbar$, the Bloch--Wigner dilogarithm is injective on $B(\Qbar)_{\QQ}^-$, and $(\vol(M), \CS(M))$ is algebraically independent whenever $\beta^+(M) \neq 0$, settling the rational Ramakrishnan--Neumann--Yang conjecture. Third, Goncharov's period conjecture extends from level $1$ to all cyclotomic levels $N \ge 2$ over $\QQ$ and $\Qbar$, transferring Broadhurst's weight-graded Euler-sum dimensions and Deligne--Glanois bases for $N \in \{2, 3, 4, 6_{\unr}, 8\}$.
+Building on Grothendieck's period conjecture for rational mixed Tate motives over every number field---established in our companion preprint using recent motivic universality, period orbit bound, and \'etale realization preprints---we deduce three transcendence theorems beyond classical conditional expectations. First, Catalan's constant $G = L(2, \chi_{-4})$ is transcendental, and $\pi$, all prime logarithms, and all non-critical primitive Dirichlet $L$-values are jointly algebraically independent over $\Qbar$, including non-real conjugate pairs. Second, via an explicit motivic Rogers dilogarithm isomorphism from $B(F)_{\QQ}$ to weight-$2$ primitives, every finite-volume hyperbolic $3$-manifold has transcendental volume with an exact rank formula in $B(\Qbar)_{\QQ}^- \otimes \Qbar$, the Bloch--Wigner dilogarithm is injective on $B(\Qbar)_{\QQ}^-$, and $(\vol(M), \CS(M))$ is algebraically independent whenever $\beta^+(M) \neq 0$, settling the rational Ramakrishnan--Neumann--Yang conjecture. Third, Goncharov's period conjecture extends from level $1$ to all cyclotomic levels $N \ge 2$ over $\QQ$ and $\Qbar$, transferring Broadhurst's weight-graded Euler-sum dimensions and Deligne--Glanois bases for $N \in \{2, 3, 4, 6_{\unr}, 8\}$. The algebraic and combinatorial deductions of the main theorems from their stated inputs are verified in Lean.\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{Public chronology (all times UTC):
+\chronitem 2026-12-13, 08:21:26 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly on GitHub (\url{https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental}).
+\chronitem 2026-12-13, 08:25:54 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25148297}{doi:10.5281/zenodo.25148297} (latest version at \href{https://doi.org/10.5281/zenodo.25148296}{doi:10.5281/zenodo.25148296}).
+\chronitem 2026-12-13, 08:40:37 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01631v1}{hexagon:2612.01631v1} (published live at 15:17:11 UTC on 2026-12-14).
+\chronitem 2026-12-17 --- v2 (this version; GitHub tag \texttt{v2}): Added verified Lean 4 formalization (\url{https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental/tree/v2/lean}).}
+\footnotetext[2]{The algebraic and combinatorial deductions of this paper's main theorems from their stated inputs are formalized in the Lean~4 proof assistant (zero custom \mbox{axioms}; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \url{https://github.com/david44hello/paper_catalans-constant-and-its-cousins-are-transcendental/tree/v2/lean}). Details: 26 statements are formalized. Eleven are proved outright: Lemma~\ref{lem:gauss-polylog}, the algebraic Steps~2 and~4 of Lemma~\ref{lem:rogers}, the duplication arithmetic of Example~\ref{ex:fig8}, the cubic-field and sign arithmetic of Example~\ref{ex:weeks}, the basis counts and Hilbert series of Table~\ref{tab:deligne-bases}, and the weight-$1$ logarithm identities of Section~\ref{sec:cmzv}. The other fifteen, including every part of Theorems~\ref{thm:dirichlet}, \ref{thm:hyperbolic} and~\ref{thm:cmzv}, are proved from explicitly stated inputs, among them the main results of the companion preprint \cite{Goe26a}; the cited results on Dirichlet motives, the Bloch regulator, hyperbolic $3$-manifold invariants, the Tannakian structure of cyclotomic motives and the Deligne--Glanois motivic bases; and the motivic Rogers isomorphism with its period comparison from Lemma~\ref{lem:rogers}, whose motivic construction is not formalized. Hyperbolic manifolds and cyclotomic period algebras enter through their Bloch-group and period-map data. Identifying motivic generators with analytic nested sums, the classical triangulations and volume evaluations in Examples~\ref{ex:whitehead} and~\ref{ex:fig8}, and the Galois-module placement of the Bloch invariants in Examples~\ref{ex:whitehead} and~\ref{ex:weeks} remain outside the formalization.}
 
 \section{Introduction}
 
@@ -914,7 +921,7 @@ By Theorem~\ref{thm:hyperbolic}(2), any nontrivial polynomial relation over $\ca
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
 
 {\raggedright
 \begin{thebibliography}{OAI-Mon}

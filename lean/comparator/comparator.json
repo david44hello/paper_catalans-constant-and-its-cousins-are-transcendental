@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "CatalanTranscendence.Paper.Statements",
+  "theorem_names": [
+    "CatalanTranscendence.Paper.lemma_2_1_prim_criterion",
+    "CatalanTranscendence.Paper.lemma_3_1_part1",
+    "CatalanTranscendence.Paper.lemma_3_1_part2",
+    "CatalanTranscendence.Paper.lemma_3_1_part3",
+    "CatalanTranscendence.Paper.lemma_3_2_galois_nonvanishing",
+    "CatalanTranscendence.Paper.thm_1_1_dirichlet_independence",
+    "CatalanTranscendence.Paper.thm_1_1_part1_catalan",
+    "CatalanTranscendence.Paper.thm_1_1_part2_conjugate_pairs",
+    "CatalanTranscendence.Paper.lemma_4_1_step2_rogers_coproduct",
+    "CatalanTranscendence.Paper.lemma_4_1_step4_regulator_cancellation",
+    "CatalanTranscendence.Paper.lemma_4_1_descent_and_iso",
+    "CatalanTranscendence.Paper.lemma_4_2_conjugation_separation",
+    "CatalanTranscendence.Paper.thm_1_2_part1_exact_rank",
+    "CatalanTranscendence.Paper.thm_1_2_part2_volumes_and_D2",
+    "CatalanTranscendence.Paper.thm_1_2_part3_cs_and_rny",
+    "CatalanTranscendence.Paper.example_4_3_whitehead",
+    "CatalanTranscendence.Paper.example_4_4_figure_eight",
+    "CatalanTranscendence.Paper.example_4_5_weeks_cubic_and_s3",
+    "CatalanTranscendence.Paper.example_4_5_triad_independence",
+    "CatalanTranscendence.Paper.thm_1_3_part1_period_iso",
+    "CatalanTranscendence.Paper.thm_1_3_part2_deligne_bases",
+    "CatalanTranscendence.Paper.table_2_basis_counts",
+    "CatalanTranscendence.Paper.table_2_hilbert_series",
+    "CatalanTranscendence.Paper.thm_1_3_part3_galois_descent_transfer",
+    "CatalanTranscendence.Paper.sec5_weight1_cmzv_identities",
+    "CatalanTranscendence.Paper.sec5_weight3_lift_caveat"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
