@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 01:00:22 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `cd9c8e4455e5e169e99360451ea46c9926eade1f2e4ad08fa85fced06d49af8c`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 01:00:15 UTC** (signed by DigiCert, serial `0xFE8EC74AEEA11383DFD4120F109CC566`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 01:00 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981373 at 2026-12-24 01:36:02 UTC** (block hash `00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `cd9c8e4455e5e169e99360451ea46c9926eade1f2e4ad08fa85fced06d49af8c`) at **`2026-12-24 01:00:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_catalans_constant_and_its_cousins_are_transcendental_v3_frozen.pdf.tsr` certifies `Goel_catalans_constant_and_its_cousins_are_transcendental_v3_frozen.pdf` (SHA-256 `ae3a56ca4e2c4238a37cac3ce277df234564d30d5e669c026fb863a0d5c83a4b`) at **`2026-12-24 01:00:15 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `cd9c8e4455e5e169e99360451ea46c9926eade1f2e4ad08fa85fced06d49af8c`) — **Pending Bitcoin confirmation — submitted 2026-12-24 01:00 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_catalans_constant_and_its_cousins_are_transcendental_v3_frozen.pdf.ots` certifies `Goel_catalans_constant_and_its_cousins_are_transcendental_v3_frozen.pdf` (SHA-256 `ae3a56ca4e2c4238a37cac3ce277df234564d30d5e669c026fb863a0d5c83a4b`) — **Pending Bitcoin confirmation — submitted 2026-12-24 01:00 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `cd9c8e4455e5e169e99360451ea46c9926eade1f2e4ad08fa85fced06d49af8c`) — **Confirmed in Bitcoin block #981373 at `2026-12-24 01:36:02 UTC`** (block `00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe`).
+- **OpenTimestamps (`.ots`):** `Goel_catalans_constant_and_its_cousins_are_transcendental_v3_frozen.pdf.ots` certifies `Goel_catalans_constant_and_its_cousins_are_transcendental_v3_frozen.pdf` (SHA-256 `ae3a56ca4e2c4238a37cac3ce277df234564d30d5e669c026fb863a0d5c83a4b`) — **Confirmed in Bitcoin block #981373 at `2026-12-24 01:36:02 UTC`** (block `00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25454585
